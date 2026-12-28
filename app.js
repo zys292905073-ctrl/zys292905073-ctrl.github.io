@@ -74,6 +74,34 @@
       return a;
     }));
   }
+  const noteSearch=$('#note-search'),noteClear=$('#note-clear');
+  const normalizeNote=value=>String(value||'').normalize('NFKC').toLowerCase().trim();
+  function filterNotes(){
+    const words=normalizeNote(noteSearch.value).split(/\s+/).filter(Boolean);
+    let matches=0;
+    all('#entries a.story').forEach((card,index)=>{
+      const note=data.notes[index];
+      const haystack=normalizeNote([note.title,note.tag,note.body].join('\n'));
+      card.hidden=!words.every(word=>haystack.includes(word));
+      if(!card.hidden)matches++;
+    });
+    noteClear.hidden=!noteSearch.value;
+    $('#note-count').textContent=(words.length?'匹配 ':'共 ')+matches+' 篇';
+    $('#note-empty').hidden=matches>0;
+  }
+  function resetNotes(){
+    noteSearch.value='';
+    filterNotes();
+    noteSearch.focus({preventScroll:true});
+  }
+  noteSearch.addEventListener('input',filterNotes);
+  noteSearch.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!e.isComposing&&noteSearch.value){
+      e.preventDefault();resetNotes();
+    }
+  });
+  noteClear.addEventListener('click',resetNotes);
+  window.addEventListener('pageshow',filterNotes);
   function render(){
     const {profile,history,projects,notes}=data;
     all('[data-name]').forEach(n=>n.textContent=profile.name);
@@ -129,6 +157,8 @@
       a.append(m,el('h3',note.title),el('p',note.body.split('\n')[0]),read);
       return a;
     }));
+    $('.note-search').hidden=!notes.length;
+    filterNotes();
     $('.bio a[href="#notes"]').hidden=!notes.length;
     $('#alt-contact').replaceChildren();
     if(profile.email) $('#alt-contact').append(link('mailto:'+profile.email,profile.email));
