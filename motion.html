@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="no-referrer">
+  <title>起点和终点都没碰，中间就一定安全吗？ · 郑老师的创作笔记</title>
+  <meta name="description" content="看一张模具装配图，最容易判断的是两个位置。一个是合模时，另一个是产品顶出到位时。麻烦在于，斜顶一边往上走，一边还在横移。">
+  <meta name="author" content="郑老师">
+  <link rel="canonical" href="https://zys292905073-ctrl.github.io/motion.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="郑老师的创作笔记">
+  <meta property="og:title" content="起点和终点都没碰，中间就一定安全吗？">
+  <meta property="og:description" content="看一张模具装配图，最容易判断的是两个位置。一个是合模时，另一个是产品顶出到位时。麻烦在于，斜顶一边往上走，一边还在横移。">
+  <meta property="og:url" content="https://zys292905073-ctrl.github.io/motion.html">
+  <meta property="og:image" content="https://zys292905073-ctrl.github.io/dfm.png">
+  <meta property="og:image:alt" content="关联作品封面 · DFM 可制造性评审">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="工程实践">
+  <link rel="icon" href="avatar.jpg">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+<a class="skip" href="#article">跳到正文</a>
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="avatar.jpg" width="40" height="40" alt="">郑老师</a>
+    <a class="back" href="index.html#notes"><svg class="arrow reverse" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>返回创作笔记</a>
+  </div>
+</header>
+<main id="article">
+  <article aria-labelledby="title">
+    <div class="meta">
+      <span class="label">工程实践</span>
+      <time datetime="2026-12-26">2026-12-26</time>
+      <span class="number" aria-label="第 2 篇，共 3 篇">02 / 03</span>
+    </div>
+    <h1 id="title">起点和终点都没碰，中间就一定安全吗？</h1>
+    <div class="prose">
+      <p>看一张模具装配图，最容易判断的是两个位置。一个是合模时，另一个是产品顶出到位时。麻烦在于，斜顶一边往上走，一边还在横移。</p>
+      <p>在 DFM Studio 的测试样件上，我给一根斜顶设置了 16 毫米的横移量。沿着顶出行程检查，到约 50.52% 的位置，斜顶和固定件发生了重叠。只看头尾两个姿态，这段运动就会被跳过。</p>
+      <p>复查时，我只改斜顶的起始位置，保持其余条件一致，再沿原来的行程检查。第二次在已建模的范围内没有发现重叠。</p>
+      <p>我现在会把有问题的姿态单独留下，记上零件编号和发生位置。下次有人接手时，可以先把现场还原出来，再讨论改哪个尺寸。</p>
+    </div>
+  </article>
+  <aside aria-label="相关作品">
+    <a class="related" href="index.html#work-dfm">
+      <span class="caption">相关作品</span>
+      <strong>DFM 可制造性评审</strong>
+      <span class="link-icon"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+    </a>
+  </aside>
+  <nav class="more" aria-label="其他创作笔记">
+    <a rel="prev" href="cavities.html"><span class="navdir"><svg class="arrow reverse" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>上一篇</span><strong>一穴改两穴，模具费为什么没有翻倍？</strong></a>
+    <a rel="next" href="exploded.html"><span class="navdir">下一篇<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><strong>七秒拆装动画，最值得留的是停顿</strong></a>
+  </nav>
+</main>
+</body>
+</html>

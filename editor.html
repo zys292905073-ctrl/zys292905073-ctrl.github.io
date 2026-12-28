@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>网站编辑 · 郑老师</title>
+  <link rel="icon" href="./avatar.jpg">
+  <style>
+    :root { --ink:#191a1b; --paper:#f8f8f6; --line:#d9dad6; --muted:#626460; --orange:#ff571b; --rust:#a8330a; --bar:76px; }
+    * { box-sizing:border-box }
+    body { color:var(--ink); background:var(--paper); margin:0; font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+    a { color:inherit; text-underline-offset:4px }
+    h1,h2,h3,p { margin:0 }
+    .wrap { width:min(1100px,91%); margin:auto }
+    .top { position:sticky; top:0; z-index:3; background:var(--paper); border-bottom:1px solid var(--line) }
+    .row { display:flex; align-items:center; justify-content:space-between; gap:12px }
+    .top .wrap { min-height:var(--bar) }
+    .brand { font-size:18px; font-weight:700; display:flex; align-items:center; gap:12px; text-decoration:none }
+    .brand svg { width:28px; height:28px }
+    .brand i { font:400 20px/1 monospace; color:#a4a6a2 }
+    .actions { display:flex; gap:10px; align-items:center }
+    button,.action { appearance:none; display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:44px; padding:8px 18px; border:1px solid #c4c6c2; border-radius:6px; color:var(--ink); text-decoration:none; font:inherit; font-size:14px; font-weight:600; background:transparent; cursor:pointer; transition:background-color .16s,border-color .16s }
+    button:hover,.action:hover { background:#edeee9; border-color:#a8aaa6 }
+    button:disabled { color:#8d8f89; cursor:default; background:transparent }
+    .primary { background:var(--ink); color:white; border-color:var(--ink) }
+    .primary:hover { background:#383b3d; border-color:#383b3d }
+    :focus-visible { outline:3px solid #045ccf; outline-offset:3px }
+    .intro { padding:52px 0 32px; border-bottom:1px solid var(--ink) }
+    h1 { font-size:clamp(32px,4vw,46px); line-height:1.25; letter-spacing:-.045em; font-weight:720 }
+    .intro p { color:var(--muted); margin-top:12px }
+    .workspace { display:grid; grid-template-columns:220px minmax(0,1fr); gap:clamp(35px,7vw,90px); padding:34px 0 100px }
+    aside { position:sticky; top:calc(var(--bar) + 24px); align-self:start }
+    nav { display:grid; border-bottom:1px solid var(--line) }
+    nav button { width:100%; justify-content:flex-start; padding:15px 12px; gap:15px; border:0; border-top:1px solid var(--line); border-radius:0; color:var(--muted); font-size:16px }
+    nav button[aria-current] { color:var(--ink); background:#edeee9; box-shadow:inset 3px 0 var(--orange) }
+    .index { font:13px/1.25 ui-monospace,monospace; color:var(--muted); font-variant-numeric:tabular-nums }
+    [aria-current] .index { color:var(--rust) }
+    #state { font-size:13px; margin:18px 0 0; color:var(--muted) }
+    #state.changed { color:var(--rust) }
+    #editor { min-width:0; scroll-margin-top:calc(var(--bar) + 24px) }
+    h2 { font-size:24px; line-height:1.3; letter-spacing:-.03em }
+    .head { min-height:46px; margin-bottom:19px }
+    .head button { background:white }
+    .head button:hover { border-color:var(--ink) }
+    .hint,.help { color:var(--muted); font-size:13px; line-height:1.6 }
+    .hint { margin:-10px 0 20px }
+    .fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 22px }
+    .fields h3 { grid-column:1/-1; margin-top:10px; padding-top:20px; border-top:1px solid var(--line); font-size:18px }
+    .stat { margin:0 0 20px; padding:14px 20px 20px; min-width:0; background:white; border:1px solid var(--line); border-radius:7px }
+    .stat legend { padding:0 6px; font-weight:600 }
+    .stat .fields { grid-template-columns:1fr 1fr 3fr; gap:14px }
+    .help.attention { color:var(--rust) }
+    label { display:flex; flex-direction:column; gap:7px; font-size:15px; font-weight:600; min-width:0 }
+    label.wide { grid-column:1/-1 }
+    label .help { font-weight:400 }
+    input,textarea,select { display:block; width:100%; min-width:0; font:inherit; font-weight:400; font-size:16px; border:1px solid #c9cbc7; border-radius:5px; background:white; color:var(--ink); padding:11px 13px; line-height:1.55; min-height:48px }
+    textarea { resize:vertical; min-height:100px }
+    input:focus,textarea:focus,select:focus { outline:2px solid var(--ink); outline-offset:-1px }
+    input:user-invalid,textarea:user-invalid { border-color:#b72513 }
+    details { background:white; border:1px solid var(--line); margin-bottom:12px; border-radius:7px; scroll-margin-top:calc(var(--bar) + 18px) }
+    summary { cursor:pointer; display:flex; align-items:center; gap:15px; padding:18px 22px; min-height:60px; list-style:none; font-size:17px; font-weight:600 }
+    summary::-webkit-details-marker { display:none }
+    summary .title { flex:1; min-width:0; overflow-wrap:anywhere }
+    summary::after { content:""; width:8px; height:8px; border:solid var(--muted); border-width:0 1.5px 1.5px 0; transform:rotate(45deg); flex-shrink:0; margin-right:3px }
+    details[open] summary::after { transform:rotate(225deg) }
+    details[open] summary { border-bottom:1px solid var(--line) }
+    details .fields { padding:22px }
+    .manage { padding:12px 22px; border-top:1px solid var(--line); display:flex; gap:10px; align-items:center }
+    .manage button { font-weight:500; padding:6px 12px }
+    .remove { color:#ae2a17; margin-left:auto; border-color:transparent }
+    .remove:hover { background:#fff0ea; border-color:transparent }
+    .empty { color:var(--muted); padding:30px 0; border-top:1px solid var(--line) }
+    dialog { color:var(--ink); background:var(--paper); border:none; padding:0; max-width:calc(100% - 24px); max-height:92dvh; width:595px; border-radius:10px; overscroll-behavior:contain }
+    body:has(dialog[open]) { overflow:hidden }
+    dialog::backdrop { background:#13151591 }
+    dialog header { padding:16px 24px; border-bottom:1px solid var(--line) }
+    dialog h2 { font-size:20px }
+    dialog .close { border:0; padding:7px 10px }
+    .steps { padding:20px 24px 24px; overflow-wrap:anywhere }
+    ol { margin:18px 0 12px; padding-left:1.6em }
+    li { padding:4px 0 6px 5px }
+    li::marker { font-weight:700; color:var(--rust) }
+    .steps .actions { flex-wrap:wrap; margin:10px 0 3px }
+    #copyStatus { color:var(--rust); margin:6px 0 0; font-size:14px }
+    #manual { font:12px/1.5 monospace; margin-top:10px }
+    .steps a { font-weight:600 }
+    #preview { width:min(1500px,96vw); height:93vh; height:93dvh }
+    #preview[open] { display:flex; flex-direction:column }
+    #frame { flex:1; min-height:0 }
+    iframe { display:block; border:0; width:100%; height:100%; background:white }
+    [hidden] { display:none!important }
+    @media (max-width:780px) {
+      :root { --bar:66px }
+      .workspace { display:block; padding-top:22px }
+      aside { position:static; margin-bottom:24px }
+      nav { grid-template-columns:minmax(72px,1.6fr) repeat(4,minmax(44px,1fr)); border:1px solid var(--line) }
+      nav button { justify-content:center; border:0; padding:12px 2px; font-size:15px }
+      nav button[aria-current] { box-shadow:inset 0 -3px var(--orange) }
+      nav .index { display:none }
+      .intro { padding:28px 0 22px }
+      #state { margin-top:10px }
+      .intro p { font-size:14px }
+    }
+    @media (max-width:580px) {
+      .brand { font-size:15px; gap:6px }
+      .brand svg { width:20px; height:20px }
+      .top .wrap { gap:5px }
+      .top button { padding:8px 10px; min-height:40px; font-size:13px }
+      .actions { gap:6px }
+      h2 { font-size:21px }
+      .fields { grid-template-columns:minmax(0,1fr); gap:16px }
+      .stat { padding:10px 14px 16px }
+      .stat .fields { grid-template-columns:repeat(2,minmax(0,1fr)) }
+      .stat label:last-child { grid-column:1/-1 }
+      details .fields,summary { padding:15px }
+      summary { gap:10px; font-size:16px }
+      .manage { padding:10px; gap:4px }
+      .manage button { padding:6px 9px }
+      .steps,dialog header { padding:14px 16px }
+      .steps .actions { flex-direction:column; align-items:stretch }
+      #preview { max-width:100%; max-height:100dvh; width:100%; height:100dvh; border-radius:0 }
+      dialog h2 { font-size:17px }
+    }
+    @media (max-width:365px) {
+      .brand svg { display:none }
+      .brand { font-size:14px; gap:4px }
+      .top button { padding:7px 8px }
+    }
+    @media (prefers-reduced-motion:reduce) { * { transition:none!important } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap row">
+      <a class="brand" href="./index.html" aria-label="郑老师 · 网站编辑，返回首页">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#191a1b" d="M1 3h26L15 16H7l7-7H1zM27 25H1l6-6h20z"/><path fill="#ff571b" d="M20 16l7-7v7z"/></svg>
+        郑老师 <i aria-hidden="true">/</i> 网站编辑
+      </a>
+      <div class="actions">
+        <button type="button" id="showPreview" disabled>预览</button>
+        <button type="button" class="primary" id="showPublish" disabled>准备发布</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>编辑网站内容</h1>
+      <p>选一个栏目，直接修改文字。改动只在当前页面生效，不会自动保存或发布。请只填写愿意公开的信息。</p>
+    </div>
+    <noscript>请在浏览器中启用 JavaScript 后使用编辑器。</noscript>
+    <div class="workspace">
+      <aside>
+        <nav aria-label="编辑栏目" id="sections"></nav>
+        <p id="state" role="status">正在读取网站内容…</p>
+      </aside>
+      <div id="editor" aria-labelledby="sectionTitle"></div>
+    </div>
+  </main>
+
+  <dialog id="preview" aria-labelledby="previewTitle">
+    <header class="row">
+      <h2 id="previewTitle">预览草稿</h2>
+      <button type="button" class="close" autofocus>返回编辑 ×</button>
+    </header>
+    <div id="frame"></div>
+  </dialog>
+  <dialog id="publish" aria-labelledby="publishTitle">
+    <header class="row">
+      <h2 id="publishTitle">更新到 GitHub</h2>
+      <button type="button" class="close" autofocus>返回编辑 ×</button>
+    </header>
+    <div class="steps">
+      <p>需要用网站所有者或协作者账号登录 GitHub。只有完成第 3 步，公开网页才会更新。</p>
+      <ol>
+        <li>
+          <strong>复制整份网站内容。</strong>也可以先下载一份留底。
+          <div class="actions">
+            <button type="button" class="primary" id="copy">复制完整 content.js</button>
+            <button type="button" id="download">下载 content.js</button>
+          </div>
+          <p id="copyStatus" role="status"></p>
+          <textarea id="manual" hidden readonly aria-label="复制用的完整网站内容" rows="4"></textarea>
+        </li>
+        <li>
+          <a href="https://github.com/zys292905073-ctrl/zys292905073-ctrl.github.io/edit/main/content.js" target="_blank" rel="noopener noreferrer">打开 GitHub 编辑页 ↗</a>。先确认线上没有其他新改动。点进编辑框，全选原内容，再粘贴替换。
+          <p class="help">Mac 用 ⌘ A、⌘ V，Windows 用 Ctrl A、Ctrl V。手机上长按文字，选「全选」再「粘贴」。</p>
+        </li>
+        <li>点击右上角 <strong lang="en">Commit changes…</strong>，选择直接提交到 <strong>main</strong>，再点 <strong lang="en">Commit changes</strong> 确认。等 GitHub Pages 更新后，刷新首页检查效果。</li>
+      </ol>
+      <p class="help">有新封面时，先把图片上传到仓库首页，与 content.js 放在同一个文件夹。发布前请再次确认没有私人信息、客户数据或密码。</p>
+    </div>
+  </dialog>
+  <script src="./content.js?v=public-1"></script>
+  <script>
+    "use strict";
+    const $ = id => document.getElementById(id);
+    const element = (tag, text, className) => {
+      const node = document.createElement(tag);
+      if (text !== undefined) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    };
+    const button = (label, action, className) => {
+      const node = element('button', label, className);
+      node.type = 'button';
+      node.addEventListener('click', action);
+      return node;
+    };
+    const sections = {
+      profile: {
+        label:'个人信息',
+        groups:{fullName:'讲师履历',email:'联系方式'},
+        fields:[
+          ['name','显示名称'], ['greeting','首页问候语'],
+          ['title1','首页标题 · 第一行'], ['title2','首页标题 · 第二行'],
+          ['intro','首页简介','short'], ['about','关于我','long'],
+          ['fullName','姓名'], ['position','职务'],
+          ['lecturer','讲师身份','wide'], ['qualifications','学历与认证','wide'],
+          ['awards','荣誉','short'], ['specialties','专业方向','list','每行一项。可以用「｜」分隔方向与说明，例如「材料选型｜平衡性能与成本」。'],
+          ['motto','寄语','short'],
+          ['email','公开邮箱（可选）','email']
+        ]
+      },
+      stats: {
+        label:'成果', hint:'按展示顺序修改四项数据。数值和单位分开填，例如「17」和「年」。',
+        fields:[['value','数值'],['unit','单位'],['label','成果说明']]
+      },
+      history: {
+        label:'经历', unit:'经历', hint:'按这里的顺序展示，可以填写年份或一个时间段。',
+        fields:[['year','时间'], ['title','经历名称'], ['text','经历描述','short']]
+      },
+      projects: {
+        label:'项目', unit:'项目', hint:'点击项目名展开编辑。第一项排在最前面。',
+        fields:[
+          ['title','项目名称'], ['type','项目类型','type'], ['subtitle','副标题','wide'],
+          ['summary','项目简介','short'], ['body','项目详情','long','回车换行即可分段。'],
+          ['image','封面图片（可选）','image','只填本站图片文件名，例如 quote.png。'],
+          ['url','项目链接（可选）','url','请填写以 https:// 开头的完整网址。']
+        ]
+      },
+      notes: {
+        label:'笔记', unit:'笔记', hint:'可在此预览新笔记。编辑独立阅读页时，需从新内容重新生成全文页并同步首页。',
+        fields:[
+          ['date','日期','date'], ['tag','分类'], ['title','笔记标题','wide'],
+          ['body','正文','long','回车换行即可分段。']
+        ]
+      }
+    };
+
+    let draft, active = 'profile', dirty = false;
+    const tabs = new Map();
+    const controls = new Map();
+    const indexLabel = i => String(i + 1).padStart(2,'0');
+    const records = key => key === 'profile' ? [draft.profile] : draft[key];
+    const required = new Set(['title','name','date','value','label','specialties']);
+    const specialtyCount = text => text.split(/\r?\n/).filter(line => line.trim()).length;
+    const modified = () => {
+      if (dirty) return;
+      dirty = true;
+      $('state').classList.add('changed');
+      $('state').textContent = '有未保存的改动。关闭页面前请先下载或发布。';
+    };
+
+    function validate(key, value) {
+      const text = String(value ?? '');
+      if (required.has(key) && !text.trim()) return '请填写这一项。';
+      if (key === 'image' && text && !/^[\p{L}\p{N}_-][\p{L}\p{N}_. -]*\.(?:avif|gif|jpe?g|png|svg|webp)$/iu.test(text)) {
+        return '只填图片文件名，例如 work-01.webp，不要填写路径或网址。';
+      }
+      if (key === 'url' && text) {
+        try {
+          const url = new URL(text);
+          if (!/^https:\/\/[^/\s]/i.test(text) || /[\s\\]/.test(text) || url.protocol !== 'https:' || !url.hostname || url.username || url.password) throw new Error();
+        } catch {
+          return '请输入完整的 https:// 网址，或留空。';
+        }
+      }
+      if (key === 'email' && text) {
+        const email = document.createElement('input');
+        email.type = 'email';
+        email.value = text;
+        if (!email.validity.valid || /\s/.test(text)) return '请填写有效邮箱或留空。';
+      }
+      return '';
+    }
+
+    function renderFields(record, heading) {
+      const grid = element('div', undefined, 'fields');
+      const group = new Map();
+      controls.set(record, group);
+      for (const [key, label, kind, help] of sections[active].fields) {
+        const groupName = sections[active].groups?.[key];
+        if (groupName) grid.append(element('h3',groupName));
+        const multiline = ['short','long','list'].includes(kind);
+        const wrap = element('label', label, multiline || kind === 'wide' ? 'wide' : '');
+        const input = element(multiline ? 'textarea' : kind === 'type' ? 'select' : 'input');
+        if (multiline) input.rows = kind === 'short' ? 3 : kind === 'list' ? 5 : 8;
+        if (kind === 'type') {
+          for (const type of ['工具','三维','创作']) input.add(new Option(type,type));
+        }
+        if (['date','email','url'].includes(kind)) input.type = kind;
+        input.name = key;
+        input.autocomplete = 'off';
+        input.value = record[key] ?? '';
+        input.required = required.has(key);
+        input.setCustomValidity(validate(key, input.value));
+        input.addEventListener('input', () => {
+          record[key] = input.value;
+          input.setCustomValidity(validate(key, input.value));
+          if (key === 'title') heading.textContent = record.title.trim() || '未命名';
+          modified();
+        });
+        group.set(key,input);
+        wrap.append(input);
+        if (help) {
+          const hint = element('span',help,'help');
+          if (kind === 'list') {
+            const showCount = () => {
+              const count = specialtyCount(input.value);
+              hint.textContent = help + '已填写 ' + count + ' 项。';
+              hint.classList.toggle('attention', count === 0);
+            };
+            showCount();
+            input.addEventListener('input', showCount);
+          }
+          wrap.append(hint);
+        }
+        grid.append(wrap);
+      }
+      return grid;
+    }
+
+    function addRecord() {
+      const record = {};
+      for (const [key] of sections[active].fields) record[key] = '';
+      if (active === 'projects' || active === 'notes') {
+        const prefix = active === 'projects' ? 'project' : 'note';
+        record.id = prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,7);
+      }
+      if (active === 'projects') record.type = '工具';
+      if (active === 'notes') {
+        const now = new Date();
+        record.date = new Date(now - now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+      }
+      draft[active].unshift(record);
+      modified();
+      render(record);
+      const group = controls.get(record);
+      group.get(active === 'history' ? 'year' : 'title').focus({preventScroll:true});
+    }
+
+    function render(openRecord) {
+      const editor = $('editor');
+      controls.clear();
+      for (const [key,tab] of tabs) {
+        if (key === active) tab.setAttribute('aria-current','true');
+        else tab.removeAttribute('aria-current');
+      }
+      const section = sections[active];
+      const head = element('div',undefined,'head row');
+      const title = element('h2',section.label);
+      title.id = 'sectionTitle';
+      head.append(title);
+      editor.replaceChildren(head);
+      if (active === 'profile') {
+        editor.append(renderFields(draft.profile));
+        return;
+      }
+      if (active === 'stats') {
+        editor.append(element('p',section.hint,'hint'));
+        draft.stats.forEach((record,i) => {
+          const item = element('fieldset',undefined,'stat');
+          item.append(element('legend','成果 ' + indexLabel(i)),renderFields(record));
+          editor.append(item);
+        });
+        return;
+      }
+      const add = button('＋ 新增' + section.unit, addRecord);
+      head.append(add);
+      editor.append(element('p',section.hint,'hint'));
+      const list = draft[active];
+      if (!list.length) {
+        editor.append(element('p','还没有' + section.unit + '。点击「新增' + section.unit + '」开始填写。','empty'));
+        add.focus({preventScroll:true});
+      }
+      list.forEach((record,i) => {
+        const card = element('details');
+        const summary = element('summary');
+        const heading = element('span',record.title || '未命名','title');
+        summary.append(element('span',indexLabel(i),'index'),heading);
+        card.open = openRecord ? record === openRecord : i === 0;
+        const manage = element('div',undefined,'manage');
+        const move = delta => {
+          const j = i + delta;
+          if (j < 0 || j >= list.length) return;
+          [list[i],list[j]] = [list[j],list[i]];
+          modified();
+          render(record);
+        };
+        const up = button('↑ 上移',() => move(-1));
+        const down = button('↓ 下移',() => move(1));
+        up.disabled = i === 0;
+        down.disabled = i === list.length - 1;
+        const remove = button('删除',() => {
+          if (!confirm('删除「' + (record.title || '未命名' + section.unit) + '」？此操作只修改当前草稿，无法撤销。')) return;
+          list.splice(i,1);
+          modified();
+          render(list[i] || list[i-1]);
+        },'remove');
+        manage.append(up,down,remove);
+        card.append(summary,renderFields(record,heading),manage);
+        editor.append(card);
+      });
+      if (openRecord) {
+        const card = editor.querySelector('details[open]');
+        card.querySelector('summary').focus({preventScroll:true});
+        card.scrollIntoView({block:'start'});
+      }
+    }
+
+    function checkDraft() {
+      for (const [name,section] of Object.entries(sections)) {
+        for (const record of records(name)) {
+          for (const [key] of section.fields) {
+            const error = validate(key,record[key]);
+            if (!error) continue;
+            active = name;
+            render(record);
+            const field = controls.get(record).get(key);
+            field.scrollIntoView({block:'center'});
+            field.setCustomValidity(error);
+            field.reportValidity();
+            return false;
+          }
+        }
+      }
+      return true;
+    }
+    function openPreview() {
+      if (!checkDraft()) return;
+      const frame = document.createElement('iframe');
+      frame.title = '个人网站草稿预览';
+      frame.onload = () => {
+        frame.onload = null;
+        frame.contentWindow?.postMessage({type:'preview', data:draft}, location.origin === 'null' ? '*' : location.origin);
+      };
+      frame.src = './index.html?preview=1';
+      $('frame').replaceChildren(frame);
+      $('preview').showModal();
+    }
+    function openPublish() {
+      if (!checkDraft()) return;
+      $('copyStatus').textContent = '';
+      $('manual').hidden = true;
+      $('manual').value = '';
+      $('publish').showModal();
+    }
+    const content = () => 'window.SITE = ' + JSON.stringify(draft,null,2) + ';\n';
+
+    function keepCopy(message) {
+      $('copyStatus').textContent = message;
+      $('state').textContent = '已导出。请在 GitHub 提交更新。';
+      $('state').classList.remove('changed');
+      dirty = false;
+    }
+    async function copyContent() {
+      const text = content();
+      try {
+        await navigator.clipboard.writeText(text);
+        if (text !== content()) return;
+        $('manual').hidden = true;
+        $('copyStatus').textContent = '已复制。建议先下载留底，再继续第 2 步。';
+      } catch {
+        const manual = $('manual');
+        manual.hidden = false;
+        manual.value = text;
+        manual.focus();
+        manual.select();
+        $('copyStatus').textContent = '浏览器限制了自动复制，已选中下方全文。请按 ⌘ C 或 Ctrl C，手机上点「复制」。';
+      }
+    }
+    function downloadContent() {
+      const file = new Blob([content()], {type:'text/javascript;charset=utf-8'});
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(file);
+      link.download = 'content.js';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(link.href),30000);
+      keepCopy('已请求下载。请检查下载文件夹，发布时仍需按步骤提交。');
+    }
+
+    function start() {
+      if (!window.SITE?.profile || !['stats','history','projects','notes'].every(key => Array.isArray(window.SITE[key]))) {
+        $('state').textContent = '没有读到完整网站内容，请确认 content.js 与本页在同一目录，刷新重试。';
+        return;
+      }
+      draft = JSON.parse(JSON.stringify(window.SITE));
+      Object.entries(sections).forEach(([key,section],i) => {
+        const tab = button(section.label,() => {
+          if (active === key) return;
+          active = key;
+          render();
+          if (window.matchMedia('(min-width:781px)').matches && $('editor').getBoundingClientRect().top < 85) {
+            $('editor').scrollIntoView({block:'start'});
+          }
+        });
+        const index = element('span',indexLabel(i),'index');
+        index.setAttribute('aria-hidden','true');
+        tab.prepend(index);
+        tabs.set(key,tab);
+        $('sections').append(tab);
+      });
+      $('state').textContent = '已载入网站内容';
+      $('showPreview').disabled = $('showPublish').disabled = false;
+      $('showPreview').addEventListener('click',openPreview);
+      $('showPublish').addEventListener('click',openPublish);
+      $('copy').addEventListener('click',copyContent);
+      $('download').addEventListener('click',downloadContent);
+      for (const dialog of document.querySelectorAll('dialog')) {
+        dialog.querySelector('.close').addEventListener('click',() => dialog.close());
+      }
+      $('preview').addEventListener('close',() => $('frame').replaceChildren());
+      window.addEventListener('beforeunload',event => {
+        if (!dirty) return;
+        event.preventDefault();
+        event.returnValue = '';
+      });
+      render();
+    }
+    start();
+  </script>
+</body>
+</html>
