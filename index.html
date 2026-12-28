@@ -14,9 +14,9 @@
   <meta property="og:url" content="https://zys292905073-ctrl.github.io/">
   <link rel="icon" href="avatar.jpg">
   <link rel="preload" href="mould.jpg" as="image">
-  <link rel="stylesheet" href="style.css?v=public-2">
+  <link rel="stylesheet" href="style.css?v=1.2.0">
   <script defer src="content.js?v=public-1"></script>
-  <script defer src="app.js?v=public-2"></script>
+  <script defer src="app.js?v=1.2.0"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
@@ -71,7 +71,18 @@
   <noscript>查看互动作品需要启用 JavaScript。下方三篇创作笔记均可直接阅读。</noscript>
  </section>
  <section id="notes" class="section"><div class="wrap">
-  <div class="heading"><h2>创作笔记<small>Journal</small></h2></div>
+  <div class="heading">
+   <h2>创作笔记<small>Journal</small></h2>
+   <div class="note-search" role="search" aria-label="搜索创作笔记" hidden>
+    <div class="note-field">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.75"/><path d="m16 16 5 5"/></svg>
+     <input id="note-search" type="search" placeholder="搜标题、分类或正文" aria-label="搜索笔记标题、分类或正文" aria-controls="entries" autocomplete="off" spellcheck="false">
+     <button id="note-clear" type="button" aria-label="清空搜索" title="清空搜索" hidden><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <span id="note-count" role="status" aria-live="polite" aria-atomic="true"></span>
+   </div>
+  </div>
+  <p id="note-empty" hidden>没有找到相关笔记，试试其他关键词或清空搜索。</p>
   <div id="entries">
    <a class="story" href="cavities.html" data-note="cavities">
     <div class="entry-meta"><span>成本分析</span><time datetime="2026-12-27">2026.12.27</time></div>
@@ -146,6 +157,10 @@
     <figure class="account-qr">
      <img src="qrcode_for_gh_e89921080d46_1280.jpg" width="1280" height="1280" alt="降本增效之家微信公众号二维码">
      <figcaption>公众号《降本增效之家》· 扫码关注</figcaption>
+    </figure>
+    <figure class="account-qr">
+     <img src="personal-wechat-qr.png" alt="郑老师个人微信二维码">
+     <figcaption>郑老师个人微信 · 扫码加好友</figcaption>
     </figure>
    </div>
   </div>
