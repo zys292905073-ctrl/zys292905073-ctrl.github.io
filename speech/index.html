@@ -15,6 +15,20 @@ h1{font-size:32px;line-height:1.35;margin:28px 0 8px}h2{font-size:22px;border-le
 .btn.orange{background:#f58220}.btn.outline{background:#fff;color:#209BDE;border:2px solid #209BDE}
 table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #dbe7f0;padding:10px 8px;text-align:left;vertical-align:top}
 .tag{display:inline-block;background:#eef7fd;color:#0f4d73;border-radius:20px;padding:3px 12px;margin:3px;font-size:14px}
+.timeline{position:relative;margin:10px 0 0 8px;padding-left:26px;border-left:3px solid #dbe7f0}
+.tcard{position:relative;border:1px solid #dbe7f0;border-radius:14px;padding:18px 20px;margin:0 0 22px;background:#fff;box-shadow:0 2px 10px rgba(22,50,74,.05)}
+.tcard:before{content:"";position:absolute;left:-37px;top:24px;width:15px;height:15px;border-radius:50%;background:#209BDE;border:3px solid #fff;box-shadow:0 0 0 2px #209BDE}
+.tdate{color:#209BDE;font-weight:800;font-size:15px;letter-spacing:.02em}
+.ttitle{font-size:20px;font-weight:800;line-height:1.45;margin:4px 0}
+.ttopic{font-size:17px;font-weight:700;color:#0f4d73}
+.tmeta{color:#5a7186}
+.poster{display:block;margin:14px 0 6px}
+.poster img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid #dbe7f0}
+.poster-cap{font-size:14px;color:#5a7186}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.photos img{width:100%;height:auto;border-radius:10px;display:block}
+.src{font-size:14px}
+@media(max-width:560px){.timeline{margin-left:2px;padding-left:20px}.tcard{padding:16px}.tcard:before{left:-31px}h1{font-size:27px}}
 footer{color:#5a7186;border-top:1px solid #dbe7f0;margin-top:44px;padding-top:16px}
 </style></head><body>
 <nav><a href="../">首页</a><a href="../articles/">文章库</a><a href="../tools/">结构件工程工具箱</a><a href="../speech-case/">演讲案例</a><a href="./">演讲与介绍</a></nav>
@@ -37,15 +51,81 @@ footer{color:#5a7186;border-top:1px solid #dbe7f0;margin-top:44px;padding-top:16
 <p><span class="tag">产品结构设计</span><span class="tag">材料选型</span><span class="tag">模具开发</span><span class="tag">解决注塑缺陷</span><span class="tag">后工艺</span><span class="tag">精通成本核算</span><span class="tag">演讲、培训</span><span class="tag">项目管理</span><span class="tag">部门管理</span><span class="tag">写公众号+视频号</span></p>
 
 <h2>演讲记录</h2>
-<table><tr><th>时间</th><th>活动 / 主题</th><th>身份 / 反馈</th></tr>
-<tr><td>2026-12-26 · 深圳</td><td>第四届研发降本峰会（智慧芽与国际研发降本协会联合举办）<br>《AI时代工程师的生存与进化》·《塑胶模具智能报价系统》——分享非编程工程师用AI搭专业工具；圆桌嘉宾：钟元、朱践知、郑永生等<br><a href="https://www.zhihuiya.com/academy/valueengineering/?view=summit" target="_blank" rel="noopener">官网来源：智慧芽</a></td><td>深圳市医疗器械行业协会专家讲师<br>约700人大会，满堂彩。听众评价：「极具感染力，正好切中痛点」「全场举手机率最高」</td></tr>
-<tr><td>2025-03-27</td><td>2025第八届中国医疗器械工业发展论坛 · 专题论坛<br>《医疗器械研发降本——从源头扼杀浪费》14:30-15:00<br><a href="https://www.samd.org.cn/home/ActivityInfo?id=973" target="_blank" rel="noopener">官网来源：中国医疗器械工业发展论坛</a></td><td>某知名医疗器械企业专家</td></tr>
-<tr><td>2024-03-29 · 深圳国际会展中心</td><td>2024中国医疗器械工业发展论坛 · 医疗器械精密制造技术创新论坛<br>《医疗核心零部件高温PPSU，模、塑经验分享》11:00-11:30<br><a href="https://www.samd.org.cn/home/newsDetail?id=4181&amp;typeId=438" target="_blank" rel="noopener">官网来源：中国医疗器械工业发展论坛</a></td><td>知名医疗企业模具开发技术经理</td></tr>
-<tr><td>2025年（第二届）</td><td>研发降本峰会（钟元老师组织）受邀演讲</td><td>通用机械部经理<br><span class="sub">官网链接待补充</span></td></tr>
-<tr><td>2025年4月</td><td>像素展受邀演讲</td><td>模具开发经理<br><span class="sub">官网链接待补充</span></td></tr>
-<tr><td>2026年</td><td>智慧芽受邀演讲（年内两次，含12-26深圳峰会）</td><td>深圳市医疗器械行业协会专家讲师<br><span class="sub">另一场官网链接待补充</span></td></tr>
-<tr><td>每年 20+ 场</td><td>结构件、模具开发、成本核算、降本增效主题演讲与企业培训</td><td>更多演讲记录持续更新中</td></tr>
-</table>
+<p class="sub">按时间倒序，一场一张卡：宣传海报、现场照片、文字记录。持续更新中。</p>
+<div class="timeline">
+
+<!-- 演讲卡片模板（新场次复制此结构往上加，最新在最前）：
+<article class="tcard">
+<div class="tdate">YYYY-MM-DD · 地点</div>
+<div class="ttitle">活动名称</div>
+<div class="ttopic">《演讲主题》时间段</div>
+<p class="tmeta">身份：……<br>记录：……</p>
+<a class="poster" href="poster-YYYYMMDD.jpg" target="_blank" rel="noopener"><img src="poster-YYYYMMDD.jpg" alt="活动宣传海报" loading="lazy"></a>
+<div class="poster-cap">宣传海报原图，点击看高清原图</div>
+<div class="photos"><img src="photo-YYYYMMDD-1.jpg" alt="现场照片" loading="lazy"></div>
+<p class="src"><a href="官网链接" target="_blank" rel="noopener">官网来源</a></p>
+</article>
+-->
+
+<article class="tcard">
+<div class="tdate">2026-12-26 · 深圳</div>
+<div class="ttitle">第四届研发降本峰会</div>
+<div class="ttopic">《AI时代工程师的生存与进化》11:10-11:35</div>
+<p class="tmeta">主办：智慧芽与国际研发降本协会联合举办，主题「AI时代 企业降本战略和工程师能力进化」<br>
+身份：郑永生，深圳市医疗器械行业协会专家讲师<br>
+记录：以塑胶模具智能报价系统为例，分享非编程工程师用AI搭专业工具；约700人大会，满堂彩。听众评价：「极具感染力，正好切中痛点」「全场举手机率最高」。圆桌嘉宾：钟元、朱践知、郑永生等。</p>
+<a class="poster" href="poster-20261226.jpg" target="_blank" rel="noopener"><img src="poster-20261226.jpg" alt="第四届研发降本峰会宣传海报，嘉宾含郑永生" loading="lazy"></a>
+<div class="poster-cap">宣传海报原图（1206×5424，未压缩），点击看高清原图</div>
+<!-- 现场照片位：照片到后在此加 <div class="photos"><img src="photo-20261226-1.jpg" alt="第四届研发降本峰会现场" loading="lazy"></div>，无图不放假图 -->
+<p class="src"><a href="https://www.zhihuiya.com/academy/valueengineering/?view=summit" target="_blank" rel="noopener">官网来源：智慧芽第四届研发降本峰会回顾</a></p>
+</article>
+
+<article class="tcard">
+<div class="tdate">2026年</div>
+<div class="ttitle">智慧芽受邀演讲（年内两次）</div>
+<p class="tmeta">身份：深圳市医疗器械行业协会专家讲师<br>记录：年内两次受邀，其中2026-12-26深圳第四届研发降本峰会见上卡；另一场海报、现场照片与官网链接待补充。</p>
+<!-- 海报位/现场照片位待补，无图不放假图 -->
+</article>
+
+<article class="tcard">
+<div class="tdate">2025年4月</div>
+<div class="ttitle">像素展受邀演讲</div>
+<p class="tmeta">身份：模具开发经理<br>记录：宣传海报、现场照片与官网链接待补充。</p>
+<!-- 海报位/现场照片位待补，无图不放假图 -->
+</article>
+
+<article class="tcard">
+<div class="tdate">2025年</div>
+<div class="ttitle">第二届研发降本峰会（钟元老师组织）</div>
+<p class="tmeta">身份：通用机械部经理<br>记录：受邀演讲，宣传海报、现场照片与官网链接待补充。</p>
+<!-- 海报位/现场照片位待补，无图不放假图 -->
+</article>
+
+<article class="tcard">
+<div class="tdate">2025-03-27</div>
+<div class="ttitle">2025第八届中国医疗器械工业发展论坛 · 专题论坛</div>
+<div class="ttopic">《医疗器械研发降本——从源头扼杀浪费》14:30-15:00</div>
+<p class="tmeta">身份：某知名医疗器械企业专家<br>记录：宣传海报与现场照片待补充。</p>
+<!-- 海报位/现场照片位待补，无图不放假图 -->
+<p class="src"><a href="https://www.samd.org.cn/home/ActivityInfo?id=973" target="_blank" rel="noopener">官网来源：深圳市医疗器械行业协会</a></p>
+</article>
+
+<article class="tcard">
+<div class="tdate">2024-03-29 · 深圳国际会展中心</div>
+<div class="ttitle">2024中国医疗器械工业发展论坛 · 医疗器械精密制造技术创新论坛</div>
+<div class="ttopic">《医疗核心零部件高温PPSU，模、塑经验分享》11:00-11:30</div>
+<p class="tmeta">身份：知名医疗企业模具开发技术经理<br>记录：宣传海报与现场照片待补充。</p>
+<!-- 海报位/现场照片位待补，无图不放假图 -->
+<p class="src"><a href="https://www.samd.org.cn/home/newsDetail?id=4181&amp;typeId=438" target="_blank" rel="noopener">官网来源：深圳市医疗器械行业协会</a></p>
+</article>
+
+<article class="tcard">
+<div class="tdate">每年 20+ 场</div>
+<div class="ttitle">结构件、模具开发、成本核算、降本增效主题演讲与企业培训</div>
+<p class="tmeta">更多演讲记录持续更新中，一场一张卡往下加。</p>
+</article>
+
+</div>
 <p class="sub">对外演讲只代表个人，不代表所在企业。</p>
 <p class="sub">演讲邀约与企业培训：微信咨询 zheng-ug</p>
 <a class="btn" href="../speech-case/">演讲案例分享 · 注塑模具报价（免费使用）</a>
