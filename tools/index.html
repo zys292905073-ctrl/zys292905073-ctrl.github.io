@@ -27,6 +27,7 @@ th{color:#0b5fa5}
 .deal .calc{font-size:18px}.deal .calc b{color:#f26a00}
 .contact{font-size:20px;font-weight:800}.contact b{color:#0b5fa5;font-size:24px}
 .note{color:#41586c;font-size:16px}
+.buy{display:inline-block;background:#f26a00;color:#fff;font-weight:800;text-decoration:none;border-radius:8px;padding:6px 16px;font-size:16px;white-space:nowrap}.buy:hover{background:#d95a00}.pay{margin-top:36px;border:3px solid #07c160;border-radius:14px;padding:24px 20px;text-align:center;background:#f6fff9}.pay h2{border:0;color:#07a050;font-size:clamp(24px,4vw,34px);margin:0 0 6px}.pay img{width:min(420px,100%);height:auto;border-radius:10px}.steps{text-align:left;max-width:640px;margin:18px auto 0;font-size:18px;line-height:1.9}.steps b{color:#0b5fa5}.warn{color:#f26a00;font-weight:800}
 @media(max-width:560px){table{font-size:15px}.price{font-size:17px}th,td{padding:10px 6px}}
 </style>
 </head>
@@ -41,28 +42,41 @@ th{color:#0b5fa5}
 
 <h2>成本核算与报价</h2>
 <table>
-<tr><th>软件</th><th>用途</th><th style="text-align:right">单购价</th></tr>
-<tr><td><strong>塑胶产品成本核算平台</strong></td><td class="use">核算塑件单价</td><td class="price">¥199</td></tr>
-<tr><td><strong>塑胶模具成本核算</strong> <span class="badge">高级版</span></td><td class="use">多套模具报价</td><td class="price">¥199</td></tr>
-<tr><td><strong>塑胶模具成本核算</strong> <span class="badge green">基础版</span></td><td class="use">单套模具核算</td><td class="price">¥99</td></tr>
-<tr><td><strong>钣金件智能成本计算工具</strong></td><td class="use">核算钣金单价</td><td class="price">¥99</td></tr>
-<tr><td><strong>注塑结构件喷涂报价系统</strong></td><td class="use">核算喷涂费用</td><td class="price">¥99</td></tr>
+<tr><th>软件</th><th>用途</th><th style="text-align:right">单购价</th><th></th></tr>
+<tr><td><strong>塑胶产品成本核算平台</strong></td><td class="use">核算塑件单价</td><td class="price">¥199</td><td style="text-align:right"><a class="buy" href="#pay">购买</a></td></tr>
+<tr><td><strong>塑胶模具成本核算</strong> <span class="badge">高级版</span></td><td class="use">多套模具报价</td><td class="price">¥199</td><td style="text-align:right"><a class="buy" href="#pay">购买</a></td></tr>
+<tr><td><strong>塑胶模具成本核算</strong> <span class="badge green">基础版</span></td><td class="use">单套模具核算</td><td class="price">¥99</td><td style="text-align:right"><a class="buy" href="#pay">购买</a></td></tr>
+<tr><td><strong>钣金件智能成本计算工具</strong></td><td class="use">核算钣金单价</td><td class="price">¥99</td><td style="text-align:right"><a class="buy" href="#pay">购买</a></td></tr>
+<tr><td><strong>注塑结构件喷涂报价系统</strong></td><td class="use">核算喷涂费用</td><td class="price">¥99</td><td style="text-align:right"><a class="buy" href="#pay">购买</a></td></tr>
 </table>
 
 <h2>工艺查询与公差设计</h2>
 <table>
-<tr><th>软件</th><th>用途</th><th style="text-align:right">单购价</th></tr>
-<tr><td><strong>注塑百宝箱</strong></td><td class="use">查询注塑工艺</td><td class="price">¥199</td></tr>
-<tr><td><strong>压铸百宝箱</strong></td><td class="use">查询压铸工艺</td><td class="price">¥199</td></tr>
-<tr><td><strong>模具晒纹工程决策平台</strong></td><td class="use">选择模具纹理</td><td class="price">¥99</td></tr>
-<tr><td><strong>塑胶模塑结构件公差智能设计平台</strong></td><td class="use">确定塑件公差</td><td class="price">¥99</td></tr>
+<tr><th>软件</th><th>用途</th><th style="text-align:right">单购价</th><th></th></tr>
+<tr><td><strong>注塑百宝箱</strong></td><td class="use">查询注塑工艺</td><td class="price">¥199</td><td style="text-align:right"><a class="buy" href="#pay">购买</a></td></tr>
+<tr><td><strong>压铸百宝箱</strong></td><td class="use">查询压铸工艺</td><td class="price">¥199</td><td style="text-align:right"><a class="buy" href="#pay">购买</a></td></tr>
+<tr><td><strong>模具晒纹工程决策平台</strong></td><td class="use">选择模具纹理</td><td class="price">¥99</td><td style="text-align:right"><a class="buy" href="#pay">购买</a></td></tr>
+<tr><td><strong>塑胶模塑结构件公差智能设计平台</strong></td><td class="use">确定塑件公差</td><td class="price">¥99</td><td style="text-align:right"><a class="buy" href="#pay">购买</a></td></tr>
 </table>
 
 <div class="deal">
 <div class="big">9款合购 <b>¥999</b></div>
 <div class="calc">单买合计 <strong>¥1,291</strong><br>合购省 <b>¥292</b></div>
 <div class="contact">微信咨询 <b>zheng-ug</b></div>
+<a class="buy" href="#pay" style="font-size:20px;padding:10px 28px">9款合购 ¥999 · 购买</a>
 </div>
+<section class="pay" id="pay">
+<h2>购买郑老师资料请扫码支付</h2>
+<p class="note">微信支付 · 扫码付款，金额按所购工具填写</p>
+<a href="wechat-pay-qr.jpg" title="点击查看原图"><img src="wechat-pay-qr.jpg" width="828" height="1124" alt="郑老师微信支付收款码：购买郑老师资料请扫码支付"></a>
+<div class="steps">
+<p><strong>购买流程</strong>（文字可复制）</p>
+<p>1. 选工具：单款 <b>¥99 / ¥199</b>，9款合购 <b>¥999</b>；<br>
+2. 扫上方收款码支付对应金额，<span class="warn">付款时备注所购工具名</span>（合购备注「9款合购」）；<br>
+3. 加微信 <b>zheng-ug</b>，发付款截图 + 所购工具名；<br>
+4. 郑老师发下载链接与授权码，一机一码授权。</p>
+</div>
+</section>
 <p class="note">一机一码授权 · 持续升级 · 长期维护。离线软件，装自己电脑使用。</p>
 </div>
 </body>
