@@ -105,3 +105,13 @@
 - Material Design 3 Layout：https://m3.material.io/foundations/layout/canonical-examples/overview
 - Fluent 2 Layout：https://fluent2.microsoft.design/layout
 - Carbon Spacing：https://carbondesignsystem.com/building-blocks/foundations/spacing/overview
+
+
+## 开源借鉴清单（2026-12-31 深挖，MIT 优先）
+- Astrofy（MIT）：个人站 Blog/CV/Project/Store 一体信息架构——本站已对应文章库/演讲/工具箱，不迁 Astro 框架。
+- DevPortfolio（MIT）：极简专家站、配置驱动、技能/经历/项目分区——借分区秩序，不复制代码文案。
+- shadcn-ui（MIT）：Bento Grid、Badge、Card、语义令牌、焦点环——以自研 CSS 实现蓝橙版。
+- IBM Carbon：数据密集排布、等宽数字——用于数字带与编号。
+- academic-homepage（MIT）：成果清单式排版、GitHub Pages 部署——用于演讲/荣誉清单秩序。
+- 超越点：蓝橙工程图纸底纹 + 五维度 01–05 编号刻度 + 模具图橙蓝定位角标，为本站独有识别，不与任一模板撞脸。
+- 合规：只借思路与组件范式，自研实现；不复制代码、文案、商标、图片；如未来直接引入 MIT 代码，须保留版权与许可声明。
