@@ -267,7 +267,7 @@
     const actions=el('div',null,'actions');actions.append(b);
     const account=el('strong',$('#account-name').textContent);
     const find=el('p','在微信中搜索公众号「','caption');
-    find.append(account,'」。请勿发送客户图纸、患者资料或其他敏感内容。');
+    find.append(account,'」。请勿发送客户图纸、内部资料或其他敏感内容。');
     const copy=el('button','复制公众号名称','button outline');copy.setAttribute('aria-live','polite');
     copy.onclick=()=>copyVisible(copy,account,'名称已复制');
     actions.append(copy);
