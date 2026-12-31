@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#fafaf8">
+  <meta name="theme-color" content="#ffffff">
   <title>郑老师· 医疗器械专家讲师与 AI 创作者</title>
   <meta name="description" content="郑老师，医疗器械专家讲师与 AI 创作者。专注产品结构设计、材料选型、模具开发、工艺选择、成本核算与注塑缺陷，分享演讲、文章与工程工具。">
   <link rel="canonical" href="https://zys292905073-ctrl.github.io/">
@@ -15,41 +15,136 @@
   <link rel="icon" href="avatar.jpg">
   <link rel="preload" href="mould.jpg" as="image">
   <link rel="stylesheet" href="style.css?v=1.2.0">
-  <script defer src="content.js?v=intro-once-1"></script>
-  <script defer src="app.js?v=intro-once-1"></script>
+  <script defer src="content.js?v=ui-redesign-1"></script>
+  <script defer src="app.js?v=ui-redesign-1"></script>
 
-<style id="bluewhite-home">
-:root{--blue:#209BDE;--deep:#1673a8;--ink:#17324a;--muted:#5b7a8c;--line:#cfe6f5;--soft:#eef6fc}
-body{background:#fff!important;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",sans-serif}
-header{background:#fff!important;border-bottom:2px solid var(--blue)}
-h1,h2{color:var(--ink)} h1 em{color:var(--blue)!important;font-style:normal}
-.button.orange,.button.ink{background:var(--blue)!important;border-color:var(--blue)!important;color:#fff!important}
-.button.outline{border-color:var(--blue)!important;color:var(--deep)!important;background:#fff!important}
-a{color:var(--deep)}
-.lecturer{max-width:1180px;margin:0 auto;padding:8px 20px 36px}
-.lecturer-head{border-left:6px solid var(--blue);padding:6px 0 6px 16px;margin:10px 0 20px}
-.lecturer-head h2{margin:0;font-size:32px;line-height:1.25}
-.lecturer-head p{margin:8px 0 0;font-size:17px;line-height:1.8;color:var(--muted)}
-.numgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 18px}
-.numcard{background:#fff;border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:14px;padding:20px 16px;text-align:center;box-shadow:0 6px 18px rgba(32,155,222,.10)}
-.numcard b{display:block;font-size:40px;line-height:1;color:var(--blue);letter-spacing:.5px}
-.numcard span{display:block;margin-top:10px;font-size:15px;color:var(--muted);line-height:1.5}
-.dims{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:0 0 18px}
-.dim{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px 12px;text-align:center;font-size:18px;font-weight:700;color:var(--deep);line-height:1.45}
-.dim small{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:6px;line-height:1.5}
-.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
-.panel h3{margin:0 0 12px;font-size:21px;color:var(--blue)}
-.panel p,.panel li{font-size:16px;line-height:1.85}
-.panel ul{margin:0;padding-left:20px}
-@media(max-width:760px){.numgrid{grid-template-columns:repeat(2,1fr)}.dims{grid-template-columns:repeat(2,1fr)}.dims .dim:last-child{grid-column:span 2}.twocol{grid-template-columns:1fr}.lecturer-head h2{font-size:26px}.numcard b{font-size:34px}}
-</style>
 
-<style id="bluewhite-fix">
-.greet{color:var(--blue)!important}.greet:before{background:var(--blue)!important}
-header .bar{gap:14px} header nav{gap:16px!important;flex-wrap:nowrap} header nav a{white-space:nowrap;font-size:15px}
-.brand{flex:0 0 auto;margin-right:8px}
-@media(max-width:1180px){header nav a{font-size:14px}header nav{gap:11px!important}}
+
+
+
+<style id="ui-redesign">
+/* 参考借鉴(不抄代码/文案/商标): 智慧芽式大口号+方法论分级卡+数字信任带; 钟元/降本设计式方法论矩阵+专家背书; 专家站式左文右图+大留白 */
+:root{--blue:#209BDE;--deep:#0f6fa8;--ink:#12283c;--muted:#5a7184;--line:#dcebf5;--soft:#f2f8fc;--radius:20px}
+html{scroll-behavior:smooth}
+body{background:#fff!important;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding-left:24px;padding-right:24px}
+/* 导航: 吸顶毛玻璃, 一行清爽 */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92)!important;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .bar{display:flex;align-items:center;gap:28px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:var(--ink);text-decoration:none}
+.brand img{border-radius:50%}
+header nav{display:flex;gap:26px;margin-left:auto}
+header nav a{color:#33536b;text-decoration:none;font-size:15px;font-weight:600;white-space:nowrap;padding:6px 0;border-bottom:2px solid transparent}
+header nav a:hover,header nav a[aria-current]{color:var(--deep);border-bottom:2px solid var(--blue);box-shadow:none}
+header .tools{display:flex;align-items:center;gap:14px}
+.github{color:#33536b}.github svg{width:22px;height:22px;display:block}
+.button{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 24px;font-size:15px;font-weight:700;text-decoration:none;border:1.5px solid transparent;transition:.2s}
+.button svg{width:16px;height:16px}
+.button.orange,.button.ink{background:var(--blue)!important;border-color:var(--blue)!important;color:#fff!important;box-shadow:0 8px 20px rgba(32,155,222,.28)}
+.button.orange:hover,.button.ink:hover{background:var(--deep)!important;transform:translateY(-1px)}
+.button.outline{background:#fff!important;border-color:#bcdcf2!important;color:var(--deep)!important}
+.button.outline:hover{border-color:var(--blue)!important;background:var(--soft)!important}
+#hamburger{display:none}
+/* 首屏: 左文右图, 大留白, 一句口号 */
+#home{background:linear-gradient(180deg,#f4fafd 0%,#fff 88%)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:84px 24px 72px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#e3f2fb;color:var(--deep);font-size:13.5px;font-weight:800;letter-spacing:.06em;padding:7px 14px;border-radius:999px;margin:0 0 22px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.greet{display:none}
+.hero h1{font-size:clamp(38px,4.6vw,56px);line-height:1.18;letter-spacing:.01em;margin:0 0 20px;color:var(--ink)}
+.hero h1 em{color:var(--blue);font-style:normal}
+.hero-lead{font-size:18px;line-height:1.85;color:var(--muted);margin:0 0 34px;max-width:34em}
+.hero-lead b{color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.quicklinks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:14.5px}
+.quicklinks a{color:var(--deep);text-decoration:none;font-weight:600}
+.quicklinks a:hover{text-decoration:underline}
+.drawing{position:relative;margin:0}
+.drawing .grid,.drawing .mark{display:none}
+.hero-art{width:100%;height:auto;display:block;border-radius:24px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(18,60,90,.16)}
+.inspect{position:absolute;left:16px;bottom:16px;width:fit-content;background:rgba(255,255,255,.94);color:var(--deep);font-size:13px;font-weight:700;text-decoration:none;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(18,60,90,.15)}
+.inspect svg{width:13px;height:13px;vertical-align:-2px}
+/* 通用区块 */
+.section{padding:84px 0}
+.heading{display:flex;align-items:baseline;gap:16px;margin:0 0 36px}
+.heading h2{font-size:32px;margin:0;color:var(--ink)}
+.heading h2 small{font-size:13px;color:#9db8c9;letter-spacing:.14em;text-transform:uppercase;margin-left:12px;font-weight:700}
+/* 介绍: 只一遍, 左头像卡 + 右文 */
+#about{padding-top:20px}
+.about-grid{display:grid;grid-template-columns:300px 1fr;gap:52px;align-items:start}
+.avatar-card{position:sticky;top:96px;background:var(--soft);border:1px solid var(--line);border-radius:24px;padding:30px 24px;text-align:center;cursor:pointer;transition:.2s}
+.avatar-card:hover{box-shadow:0 16px 40px rgba(32,155,222,.16);transform:translateY(-2px)}
+.avatar-card img{width:180px;height:180px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 10px 28px rgba(18,60,90,.18)}
+.avatar-card .nm{font-size:26px;font-weight:800;margin:16px 0 4px}
+.avatar-card .role{color:var(--muted);font-size:14.5px;line-height:1.7;margin:0}
+.avatar-card .tap{color:var(--deep);font-weight:800;font-size:14px;margin:16px 0 0}
+.kicker{color:var(--blue);font-weight:800;letter-spacing:.16em;font-size:13px;margin:0 0 10px}
+.about-main h2{font-size:36px;line-height:1.3;margin:0 0 8px}
+.about-main .titles{font-size:18px;font-weight:800;color:var(--deep);margin:0 0 6px;line-height:1.6}
+.about-main .motto{font-size:22px;font-weight:800;margin:0 0 18px}
+.about-main p.body{font-size:16.5px;line-height:1.95;color:#33536b;margin:0 0 14px}
+.about-main p.body a{color:var(--deep);font-weight:700;text-decoration:none}
+/* 数字信任带 */
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);margin:34px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.numbers div{padding:24px 18px;text-align:center}
+.numbers div+div{border-left:1px solid var(--line)}
+.numbers dt{font-size:13.5px;color:var(--muted);margin-bottom:6px}
+.numbers dd{margin:0;font-size:36px;font-weight:800;color:var(--blue);line-height:1.1}
+.numbers dd small{font-size:17px}
+/* 荣誉/经历双栏 */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
+.panel h3{margin:0 0 14px;font-size:18px;color:var(--ink);display:flex;align-items:center;gap:10px}
+.panel h3:before{content:"";width:4px;height:18px;border-radius:2px;background:var(--blue)}
+.panel p{margin:0;font-size:15.5px;line-height:1.95;color:#33536b}
+.panel .hl{color:var(--deep);font-weight:800;font-size:16.5px}
+.panel .note{font-size:14px;color:var(--muted);margin-top:10px}
+/* 方法论矩阵: 五维度编号卡 */
+.method{margin-top:44px}
+.method h3{font-size:22px;margin:0 0 6px}
+.method .sub{color:var(--muted);font-size:15px;margin:0 0 22px;line-height:1.8}
+.dims{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dimcard{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:.2s}
+.dimcard:hover{background:#fff;box-shadow:0 14px 34px rgba(32,155,222,.14);transform:translateY(-2px)}
+.dimcard .no{font-size:13px;font-weight:800;color:var(--blue);letter-spacing:.14em}
+.dimcard h4{margin:8px 0 6px;font-size:19px;color:var(--ink)}
+.dimcard p{margin:0;font-size:14.5px;line-height:1.75;color:var(--muted)}
+.dimcard.plus{background:#fff;border:1.5px solid var(--blue)}
+.method .closing{margin:26px 0 0;font-size:17px;font-weight:800;line-height:1.85;color:var(--ink)}
+.about-actions{margin-top:30px}
+/* 作品/笔记/联系: 统一卡片与留白, 去橙色 */
+#works{background:#fff}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.filters button{border:1px solid var(--line);background:#fff;color:#33536b;border-radius:999px;padding:8px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.filters button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+#notes{background:var(--soft)}
+#entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.story{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;text-decoration:none;color:var(--ink);transition:.2s}
+.story:hover{box-shadow:0 14px 34px rgba(32,155,222,.14);transform:translateY(-2px)}
+.story h3{margin:10px 0 8px;font-size:19px;line-height:1.5}
+.story p{margin:0;color:var(--muted);font-size:15px;line-height:1.85}
+.entry-meta{display:flex;gap:14px;font-size:13px;color:var(--deep);font-weight:700}
+.entry-read{margin-top:16px;color:var(--deep);font-weight:800;font-size:14px}
+.entry-read svg{width:14px;height:14px;vertical-align:-2px}
+#contact{padding:84px 0;background:#fff}
+.contact-body{display:grid;grid-template-columns:1fr 1.2fr;gap:52px;align-items:start}
+#contact h2{font-size:32px;margin:0 0 14px;line-height:1.35}
+#contact p{color:var(--muted);line-height:1.9;font-size:16px}
+.publication{background:var(--soft);border:1px solid var(--line);border-radius:24px;padding:30px;display:grid;grid-template-columns:1fr auto auto;gap:24px;align-items:center}
+.publication h3{margin:0 0 8px;font-size:22px}
+.channel{color:var(--blue);font-weight:800;font-size:13px;letter-spacing:.12em;margin:0 0 8px!important}
+.copy-account{border:1.5px solid var(--blue);background:#fff;color:var(--deep);border-radius:999px;padding:9px 20px;font-weight:800;cursor:pointer;font-family:inherit;font-size:14px}
+.account-qr{margin:0;text-align:center}
+.account-qr img{width:128px;height:128px;object-fit:contain;background:#fff;border-radius:14px;border:1px solid var(--line);padding:6px}
+.account-qr figcaption{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+.foot{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.foot a{color:var(--deep);text-decoration:none;font-weight:600}
+.foot svg{width:14px;height:14px;vertical-align:-2px}
+.profile-kicker{color:#bfe3f7!important}
+@media(max-width:1020px){header nav{display:none}.hero{grid-template-columns:1fr;gap:40px;padding:56px 24px}.about-grid{grid-template-columns:1fr;gap:32px}.avatar-card{position:static;max-width:360px}.contact-body{grid-template-columns:1fr}.publication{grid-template-columns:1fr auto}}
+@media(max-width:680px){.eyebrow{font-size:12.5px;line-height:1.6}.avatar-card img{width:150px;height:150px}.wrap{padding-left:18px;padding-right:18px}.section{padding:56px 0}.numbers{grid-template-columns:repeat(2,1fr)}.numbers div:nth-child(3){border-left:0}.numbers div{border-top:1px solid var(--line)}.numbers div:nth-child(-n+2){border-top:0}.dims{grid-template-columns:1fr}.duo{grid-template-columns:1fr}.hero h1{font-size:36px}.about-main h2{font-size:30px}.publication{grid-template-columns:1fr}.account-qr img{width:160px;height:160px}header .tools .button{padding:9px 16px}}
 </style>
 </head>
 <body>
@@ -67,7 +162,7 @@ header .bar{gap:14px} header nav{gap:16px!important;flex-wrap:nowrap} header nav
  <div class="wrap bar">
   <a class="brand" href="#home"><img src="avatar.jpg" width="40" height="40" alt=""><span data-name>郑老师</span></a>
   <nav id="nav" aria-label="主导航">
-   <a href="#home" aria-current="location">首页</a><a href="#works">作品与工具</a><a href="#notes">创作笔记</a><a href="articles/">文章库</a><a href="speech/">演讲与介绍</a><a href="tools/">结构件工程工具箱</a><a href="speech-case/">演讲案例</a><a href="#about">关于我</a><a href="#publication">公众号</a>
+   <a href="#home" aria-current="location">首页</a><a href="#works">作品与工具</a><a href="articles/">文章库</a><a href="speech/">演讲与介绍</a><a href="tools/">工具箱</a><a href="#about">关于我</a>
   </nav>
   <div class="tools">
    <a class="github" href="https://github.com/zys292905073-ctrl" aria-label="我的 GitHub 主页" target="_blank" rel="noopener"><svg><use href="#git"/></svg></a>
@@ -80,64 +175,74 @@ header .bar{gap:14px} header nav{gap:16px!important;flex-wrap:nowrap} header nav
  <section id="home" aria-labelledby="title">
   <div class="wrap hero">
    <div class="bio">
+    <p class="eyebrow"><i></i>医疗器械专家讲师 · 深圳市医疗器械协会专家讲师</p>
     <p class="greet" id="greeting">你好，我是郑老师</p>
     <h1 id="title"><span id="title1">医疗器械专家讲师，</span><br><span id="title2">也是 <em>AI</em> 创作者。</span></h1>
+    <p class="hero-lead">专注结构件全链路：<b>产品结构设计、材料选型、模具开发、工艺选择、成本核算</b>，并解决注塑缺陷。把现场经验做成演讲、文章和能直接用的工程工具。</p>
     <div class="actions">
-     <a href="#works" class="button orange">查看作品<svg class="down"><use href="#arrow"/></svg></a>
-     <a href="articles/" class="button outline">公众号文章库 · 407篇</a>
-     <a href="speech/" class="button outline">演讲与个人介绍</a>
-     <a href="tools/" class="button outline">结构件工程工具箱 · 9款离线软件</a>
-     <a href="speech-case/" class="button outline">演讲案例分享 · 注塑模具报价</a>
-     <a href="#notes" class="button outline"><svg aria-hidden="true"><use href="#book"/></svg>创作笔记</a>
+     <a href="#about" class="button orange">认识郑老师<svg class="down"><use href="#arrow"/></svg></a>
+     <a href="tools/" class="button outline">结构件工程工具箱 · 9款</a>
+    </div>
+    <div class="quicklinks">
+     <a href="articles/">公众号文章库 →</a>
+     <a href="speech/">演讲记录 →</a>
+     <a href="speech-case/">演讲案例 · 注塑模具报价 →</a>
+     <a href="#notes">创作笔记 →</a>
     </div>
    </div>
    <figure class="drawing">
-    <div class="grid" aria-hidden="true"></div>
-    <i class="mark first"></i><i class="mark last"></i>
-    <img class="hero-art" width="1448" height="1086" fetchpriority="high" src="mould.jpg" alt="银色模具沿斜轴展开，橙色注塑外壳位于两半模具之间，AI 生成示意图">
-    <a class="inspect" href="#diagram" aria-label="放大查看注塑模具拆解示意图"><span>FIG. 01</span> 注塑模具拆解 <svg><use href="#expand"/></svg></a>
+    <img class="hero-art" width="1448" height="1086" fetchpriority="high" src="mould.jpg" alt="注塑模具三维拆解示意图">
+    <a class="inspect" href="speech-case/">注塑模具拆解 · 看演讲案例</a>
    </figure>
   </div>
  </section>
- <section class="wrap section about" id="about" aria-labelledby="about-title" style="padding-top:28px">
-  <div style="background:#fff;border:2px solid #209BDE;border-radius:18px;padding:28px 30px;box-shadow:0 10px 30px rgba(32,155,222,.12);font-family:'Microsoft YaHei',sans-serif;color:#17324a">
-   <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:center">
-    <div id="profile-trigger" role="button" tabindex="0" title="点击查看郑老师介绍" aria-haspopup="dialog" style="cursor:pointer;text-align:center;flex:0 0 220px">
-     <img src="avatar.jpg" width="220" height="220" alt="郑老师漫画头像" loading="lazy" decoding="async" style="border-radius:50%;max-width:100%;height:auto">
-     <p style="color:#209BDE;font-weight:700;margin:10px 0 0">点击查看郑老师介绍 →</p>
+ <section class="wrap section" id="about" aria-labelledby="about-title">
+  <div class="about-grid">
+   <div class="avatar-card" id="profile-trigger" role="button" tabindex="0" title="点击查看郑老师介绍" aria-haspopup="dialog">
+    <img src="avatar.jpg" width="360" height="360" alt="郑老师漫画头像" loading="lazy" decoding="async">
+    <p class="nm">郑老师</p>
+    <p class="role">医疗器械主机厂 · 通用机械部经理<br>医疗器械专家讲师</p>
+    <p class="tap">点击查看讲师名片 →</p>
+   </div>
+   <div class="about-main">
+    <p class="kicker">讲师介绍</p>
+    <h2 id="about-title">让好产品从设计走向量产</h2>
+    <p class="titles">深圳市医疗器械协会专家讲师 · 腾讯智囊团专家讲师</p>
+    <p class="body">知名医械企业通用机械部经理 · 暨南大学本科 · PMP项目经理认证。部门及项目管理经验丰富，把多年积累的行业隐性知识，转化为可重复使用的软件能力。</p>
+    <p class="body">公众号《降本增效之家》原创299篇、粉丝5万+；9款离线软件工具箱合购¥999。<a href="speech/">演讲记录与完整介绍 →</a></p>
+    <dl class="numbers" aria-label="郑老师核心数据">
+     <div><dt>结构件经验</dt><dd>17<small>年</small></dd></div>
+     <div><dt>主导模具方案决策</dt><dd>5000<small>套</small></dd></div>
+     <div><dt>带队2025研发降本</dt><dd>600<small>万元</small></dd></div>
+     <div><dt>每年出席演讲</dt><dd>20<small>场+</small></dd></div>
+    </dl>
+    <div class="duo">
+     <div class="panel"><h3>荣誉</h3>
+      <p><span class="hl">2026年研发降本一等奖·技术突破奖</span><br>技术创新奖 / 优秀经理奖 / 优秀技术团队奖 / 2025知名医械公司研发二等奖</p>
+      <p class="note">获奖事迹：聚焦医疗器械研发降本，推动产品结构优化与模具方案突破，实现制造方案创新，提升良率与制造效率。</p>
+     </div>
+     <div class="panel"><h3>跨岗位经历</h3>
+      <p>项目工程部经理 / 设计部经理 / 报价部经理 / 项目工程部总监 / 3年创业</p>
+      <p class="note">从设计、报价到项目统筹，再到部门管理，走完结构件从方案到量产的完整链路。</p>
+     </div>
     </div>
-    <div style="flex:1 1 420px;min-width:260px">
-     <p style="margin:0;color:#209BDE;font-weight:800;letter-spacing:.08em">讲师介绍</p>
-     <h2 id="about-title" style="margin:8px 0 6px;font-size:34px;line-height:1.25">郑老师</h2>
-     <p style="margin:0 0 4px;font-size:20px;font-weight:800;color:#1673a8">深圳市医疗器械协会专家讲师 · 腾讯智囊团专家讲师</p>
-     <p style="margin:0 0 12px;font-size:22px;font-weight:800">让好产品从设计走向量产</p>
-     <p style="margin:0 0 8px;line-height:1.9;font-size:16px">知名医械企业通用机械部经理 · 暨南大学本科 · PMP项目经理认证。部门及项目管理经验丰富，把多年积累的行业隐性知识，转化为可重复使用的软件能力。</p>
-     <p style="margin:0;line-height:1.9;font-size:16px">公众号《降本增效之家》原创299篇、粉丝5万+；9款离线软件工具箱合购¥999。<a href="speech/">演讲记录与完整介绍 →</a></p>
+    <div class="method">
+     <h3>五维度全链路方法</h3>
+     <p class="sub">结构、材料、工艺、模具、成本放在一张表里评审，方案的好坏用总成本和风险说话。</p>
+     <div class="dims">
+      <div class="dimcard"><span class="no">01</span><h4>产品结构设计</h4><p>结构设计与DFM优化</p></div>
+      <div class="dimcard"><span class="no">02</span><h4>材料选型</h4><p>性能匹配与成本平衡</p></div>
+      <div class="dimcard"><span class="no">03</span><h4>模具开发</h4><p>模具设计与制造管控</p></div>
+      <div class="dimcard"><span class="no">04</span><h4>工艺选择</h4><p>工艺路线与参数优化</p></div>
+      <div class="dimcard"><span class="no">05</span><h4>成本核算</h4><p>BOM与成本分析</p></div>
+      <div class="dimcard plus"><span class="no">+</span><h4>注塑缺陷</h4><p>解决注塑缺陷</p></div>
+     </div>
+     <p class="closing">结构 × 材料 × 工艺 × 模具 × 成本，打通塑胶件开发全链路。以结构思维、模具经验与成本意识，推动产品从方案到量产落地。</p>
     </div>
-   </div>
-   <dl aria-label="郑老师核心数据" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 20px">
-    <div style="background:#eef6fc;border:1px solid #cfe6f5;border-radius:12px;padding:14px"><dt style="font-size:13px;color:#5b7a8c">结构件经验</dt><dd style="margin:2px 0 0;font-size:24px;font-weight:800;color:#1673a8">17年</dd></div>
-    <div style="background:#eef6fc;border:1px solid #cfe6f5;border-radius:12px;padding:14px"><dt style="font-size:13px;color:#5b7a8c">主导模具方案决策</dt><dd style="margin:2px 0 0;font-size:24px;font-weight:800;color:#1673a8">5000套</dd></div>
-    <div style="background:#eef6fc;border:1px solid #cfe6f5;border-radius:12px;padding:14px"><dt style="font-size:13px;color:#5b7a8c">带队2025研发降本</dt><dd style="margin:2px 0 0;font-size:24px;font-weight:800;color:#1673a8">600万元</dd></div>
-    <div style="background:#eef6fc;border:1px solid #cfe6f5;border-radius:12px;padding:14px"><dt style="font-size:13px;color:#5b7a8c">每年出席演讲</dt><dd style="margin:2px 0 0;font-size:24px;font-weight:800;color:#1673a8">20场+</dd></div>
-   </dl>
-   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;line-height:1.9;font-size:15px">
-    <div><h3 style="margin:0 0 6px;font-size:18px;color:#1673a8">跨岗位经历</h3><p style="margin:0">项目工程部经理 / 设计部经理 / 报价部经理 / 项目工程部总监 / 3年创业</p></div>
-    <div><h3 style="margin:0 0 6px;font-size:18px;color:#1673a8">荣誉</h3><p style="margin:0"><strong style="color:#1673a8">2026年研发降本一等奖·技术突破奖</strong> / 技术创新奖 / 优秀经理奖 / 优秀技术团队奖 / 2025知名医械公司研发二等奖</p><p style="margin:6px 0 0;font-size:14px;color:#5b7a8c">获奖事迹：聚焦医疗器械研发降本，推动产品结构优化与模具方案突破，实现制造方案创新，提升良率与制造效率。</p></div>
-   </div>
-   <h3 style="margin:22px 0 10px;font-size:18px;color:#1673a8">五维度全链路</h3>
-   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;line-height:1.8;font-size:15px">
-    <div style="background:#eef6fc;border-radius:12px;padding:14px"><strong style="color:#1673a8">产品结构设计</strong><br>结构设计与DFM优化</div>
-    <div style="background:#eef6fc;border-radius:12px;padding:14px"><strong style="color:#1673a8">材料选型</strong><br>性能匹配与成本平衡</div>
-    <div style="background:#eef6fc;border-radius:12px;padding:14px"><strong style="color:#1673a8">模具开发</strong><br>模具设计与制造管控</div>
-    <div style="background:#eef6fc;border-radius:12px;padding:14px"><strong style="color:#1673a8">工艺选择</strong><br>工艺路线与参数优化</div>
-    <div style="background:#eef6fc;border-radius:12px;padding:14px"><strong style="color:#1673a8">成本核算</strong><br>BOM与成本分析</div>
-    <div style="background:#fff;border:2px solid #209BDE;border-radius:12px;padding:14px"><strong style="color:#1673a8">注塑缺陷</strong><br>解决注塑缺陷</div>
-   </div>
-   <p style="margin:16px 0 0;line-height:1.9;font-size:16px;font-weight:700">结构 × 材料 × 工艺 × 模具 × 成本，打通塑胶件开发全链路。以结构思维、模具经验与成本意识，推动产品从方案到量产落地。</p>
-   <div class="actions" style="margin-top:18px">
-    <a href="#speaker" class="button outline">查看讲师名片</a>
-    <a href="#hello-speaker" class="button ink">邀请我分享</a>
+    <div class="actions about-actions">
+     <a href="#speaker" class="button outline">查看讲师名片</a>
+     <a href="#contact" class="button ink">邀请我分享</a>
+    </div>
    </div>
   </div>
  </section>
@@ -162,7 +267,7 @@ header .bar{gap:14px} header nav{gap:16px!important;flex-wrap:nowrap} header nav
     <span id="note-count" role="status" aria-live="polite" aria-atomic="true"></span>
    </div>
   </div>
-  <a href="articles/" style="display:block;background:#eef4fb;border:1px solid #cfe6f5;border-radius:10px;padding:16px 18px;margin:0 0 18px;text-decoration:none;color:#1673a8">
+  <a href="articles/" style="display:block;background:#fff;border:1px solid #dcebf5;border-radius:20px;padding:22px 26px;margin:0 0 18px;text-decoration:none;color:#1673a8">
    <strong style="font-size:17px">《降本增效之家》文章库 · 共 407 篇 →</strong>
    <span style="display:block;color:#5b7a8c;font-size:14px;margin-top:5px;line-height:1.6">373 篇完整存档（长图 341 篇 + 图片集 32 篇），34 篇补录中。按产品结构设计、模具开发、材料选型、工艺选择、管理、成本核算、人性之书分类，支持标题搜索，站内直接阅读。</span>
   </a>
@@ -230,12 +335,12 @@ header .bar{gap:14px} header nav{gap:16px!important;flex-wrap:nowrap} header nav
 #profile-dialog{border:0;border-radius:18px;padding:0;max-width:min(760px,92vw);width:760px;max-height:88vh;box-shadow:0 24px 70px rgba(0,0,0,.28);font-family:"Microsoft YaHei",sans-serif}
 #profile-dialog::backdrop{background:rgba(15,35,55,.55)}
 .profile-card{overflow:auto;max-height:88vh;background:#fff;color:#17324a}
-.profile-head{background:#17324a;color:#fff;padding:28px 32px;display:flex;gap:22px;align-items:center}
+.profile-head{background:#0f6fa8;color:#fff;padding:28px 32px;display:flex;gap:22px;align-items:center}
 .profile-head img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.45)}
 .profile-head h2{margin:0 0 6px;font-size:34px}.profile-head p{margin:4px 0;line-height:1.6}
 .profile-body{padding:26px 32px 30px;line-height:1.85;font-size:16px}
 .profile-body h3{font-size:26px;margin:0 0 8px;color:#102a43}
-.profile-kicker{color:#c75109;font-weight:700;letter-spacing:.08em}
+.profile-kicker{color:#bfe3f7;font-weight:700;letter-spacing:.08em}
 .profile-close{position:sticky;top:0;float:right;margin:14px 16px 0 0;border:0;background:#eef5fa;color:#17324a;width:38px;height:38px;border-radius:50%;font-size:22px;cursor:pointer;z-index:2}
 .dim{border-top:1px solid #dbe7f0;padding:13px 0}.dim b{color:#209BDE}
 .dim span{color:#c75109;font-weight:800;margin-right:10px}
