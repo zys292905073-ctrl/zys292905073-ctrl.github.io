@@ -107,30 +107,29 @@
     all('[data-name]').forEach(n=>n.textContent=profile.name);
     $('#greeting').textContent=profile.greeting;
     title('#title1',profile.title1);title('#title2',profile.title2);
-    $('#intro').textContent=profile.intro;
-    paragraphs($('#about-text'),profile.about);
-    $('#real-name').textContent=profile.fullName||profile.name;
+    const introEl=$('#intro'); if(introEl) introEl.textContent=profile.intro;
+    const aboutEl=$('#about-text'); if(aboutEl) paragraphs(aboutEl,profile.about);
+    const nameEl=$('#real-name'); if(nameEl) nameEl.textContent=profile.fullName||profile.name;
     for(const id of ['position','lecturer','qualifications','motto']){
-      const field=$('#'+id);
+      const field=$('#'+id); if(!field) continue;
       field.textContent=profile[id]||'';field.hidden=!profile[id];
     }
-    $('#awards').hidden=!profile.awards;
-    $('#awards p').textContent=profile.awards||'';
-    $('#timeline').hidden=!history.length;
-    $('#stats').replaceChildren(...(data.stats||[]).map(stat=>{
+    const awardsEl=$('#awards'); if(awardsEl){awardsEl.hidden=!profile.awards; const ap=awardsEl.querySelector('p'); if(ap) ap.textContent=profile.awards||'';}
+    const tlEl=$('#timeline'); if(tlEl) tlEl.hidden=!history.length;
+    const statsEl=$('#stats'); if(statsEl) statsEl.replaceChildren(...(data.stats||[]).map(stat=>{
       const block=el('div');
       const value=el('dd',stat.value);
       value.append(el('span',stat.unit));
       block.append(el('dt',stat.label),value);
       return block;
     }));
-    $('#specialties').replaceChildren(...(profile.specialties||'').split('\n').map(s=>s.trim()).filter(Boolean).map(line=>{
+    const specEl=$('#specialties'); if(specEl) specEl.replaceChildren(...(profile.specialties||'').split('\n').map(s=>s.trim()).filter(Boolean).map(line=>{
       const li=el('li'), parts=line.split(/[｜|]/);
       if(parts.length>1) li.append(el('strong',parts.shift()));
       li.append(el('span',parts.join('｜')));
       return li;
     }));
-    $('#history').replaceChildren(...history.map(x=>{
+    const histEl=$('#history'); if(histEl) histEl.replaceChildren(...history.map(x=>{
       const li=el('li');
       li.append(el('span',x.year),el('h3',x.title),el('p',x.text));
       return li;
