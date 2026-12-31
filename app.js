@@ -308,7 +308,7 @@
       head('讲师介绍',data.profile.fullName||data.profile.name);
       const picture=link('speaker.png','');
       picture.target='_blank';picture.rel='noopener';picture.setAttribute('aria-label','在新标签页查看讲师名片原图');
-      picture.append(photo('speaker-preview.jpg','郑永生讲师介绍预览','eager'));
+      picture.append(photo('speaker-preview.jpg','郑老师讲师介绍预览','eager'));
       const actions=el('div',null,'actions');
       const save=link('speaker.png','保存名片','button outline');save.download='郑老师-讲师介绍.png';
       actions.append(save,link('#hello-speaker','邀请我分享','button ink'));
