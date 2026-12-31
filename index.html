@@ -15,8 +15,8 @@
   <link rel="icon" href="avatar.jpg">
   <link rel="preload" href="mould.jpg" as="image">
   <link rel="stylesheet" href="style.css?v=1.2.0">
-  <script defer src="content.js?v=ui-redesign-1"></script>
-  <script defer src="app.js?v=ui-redesign-1"></script>
+  <script defer src="content.js?v=ui-v2"></script>
+  <script defer src="app.js?v=ui-v2"></script>
 
 
 
@@ -146,6 +146,145 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 @media(max-width:1020px){header nav{display:none}.hero{grid-template-columns:1fr;gap:40px;padding:56px 24px}.about-grid{grid-template-columns:1fr;gap:32px}.avatar-card{position:static;max-width:360px}.contact-body{grid-template-columns:1fr}.publication{grid-template-columns:1fr auto}}
 @media(max-width:680px){.eyebrow{font-size:12.5px;line-height:1.6}.avatar-card img{width:150px;height:150px}.wrap{padding-left:18px;padding-right:18px}.section{padding:56px 0}.numbers{grid-template-columns:repeat(2,1fr)}.numbers div:nth-child(3){border-left:0}.numbers div{border-top:1px solid var(--line)}.numbers div:nth-child(-n+2){border-top:0}.dims{grid-template-columns:1fr}.duo{grid-template-columns:1fr}.hero h1{font-size:36px}.about-main h2{font-size:30px}.publication{grid-template-columns:1fr}.account-qr img{width:160px;height:160px}header .tools .button{padding:9px 16px}}
 </style>
+
+<style id="ui-v2">
+/* V2 蓝橙工程风: 公司蓝#209BDE主色 + 橙#F06414强调(数字/标签/按钮点缀)
+   根因修复: 旧style.css的 a.story{padding:24px 0 6px} 优先级高于 .story, 横向内边距被清零致文字贴边;
+   a.story:before 橙色短线 top:-2px 致顶线错位; a.story:hover h3 橙色致悬停标题与另两张不一致。以下以更高优先级统一覆盖。 */
+:root{--blue:#209BDE;--deep:#0d6aa5;--ink:#10263a;--muted:#5b7183;--line:#dbe9f3;--soft:#f2f8fc;--orange:#f06414;--orange-deep:#d94f04;--radius:20px;--shadow:0 10px 30px rgba(16,55,85,.07);--shadow-h:0 20px 44px rgba(16,55,85,.13)}
+*,*::before,*::after{box-sizing:border-box}
+::selection{background:#ffd9c2;color:var(--ink)}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid rgba(240,100,20,.45);outline-offset:3px;border-radius:6px}
+body{line-height:1.7}
+.wrap{max-width:1180px}
+/* 导航 */
+header{box-shadow:0 1px 0 var(--line),0 10px 30px rgba(16,55,85,.05)}
+header nav a{position:relative;border-bottom:0;padding:8px 0}
+header nav a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:3px;border-radius:2px;background:var(--orange);transition:right .25s}
+header nav a:hover{color:var(--deep)}
+header nav a:hover::after,header nav a[aria-current]::after{right:0}
+header nav a[aria-current]{color:var(--ink)}
+/* 按钮: 蓝为主, 橙点缀 */
+.button{padding:13px 26px;letter-spacing:.01em}
+.button.orange{background:linear-gradient(135deg,#f97316,var(--orange))!important;border-color:var(--orange)!important;box-shadow:0 10px 24px rgba(240,100,20,.30)}
+.button.orange:hover{background:linear-gradient(135deg,var(--orange),var(--orange-deep))!important;box-shadow:0 14px 30px rgba(240,100,20,.36)}
+.button.ink{background:var(--blue)!important;border-color:var(--blue)!important;box-shadow:0 10px 24px rgba(32,155,222,.28)}
+.button.outline{background:#fff!important;border-color:#a9d4f0!important;color:var(--deep)!important}
+.button.outline:hover{border-color:var(--orange)!important;color:var(--orange-deep)!important;background:#fff7f1!important}
+/* 首屏: 工程网格底纹 + 蓝橙光晕, 焦点集中 */
+#home{background:
+ radial-gradient(560px 340px at 88% 8%,rgba(32,155,222,.14),transparent 65%),
+ radial-gradient(420px 280px at 4% 92%,rgba(240,100,20,.10),transparent 65%),
+ linear-gradient(rgba(32,155,222,.05) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(32,155,222,.05) 1px,transparent 1px),
+ linear-gradient(180deg,#f4fafd,#fff 90%);
+ background-size:auto,auto,44px 44px,44px 44px,auto}
+.hero{padding:96px 24px 88px;gap:64px}
+.eyebrow{background:#fff;border:1px solid #cfe7f6;box-shadow:var(--shadow);color:var(--deep)}
+.eyebrow i{background:var(--orange);box-shadow:0 0 0 4px rgba(240,100,20,.16)}
+.hero h1{font-size:clamp(40px,4.8vw,58px);line-height:1.16;font-weight:800}
+.hero h1 em{color:var(--orange)}
+.hero-lead{font-size:18.5px}
+.hero-lead b{color:var(--deep)}
+.quicklinks a{border-bottom:1px dashed #b9d9ee;padding-bottom:2px}
+.quicklinks a:hover{color:var(--orange-deep);border-bottom-color:var(--orange);text-decoration:none}
+.drawing::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:2px solid rgba(240,100,20,.35);border-radius:24px;z-index:0}
+.hero-art{position:relative;z-index:1;border-radius:24px;box-shadow:0 30px 70px rgba(16,55,85,.20)}
+.inspect{z-index:2;color:var(--orange-deep)}
+/* 区块标题层级 */
+.section{padding:92px 0}
+.heading{align-items:center;margin-bottom:40px}
+.heading h2{font-size:34px;font-weight:800;display:flex;align-items:center;gap:14px}
+.heading h2::before{content:"";width:5px;height:30px;border-radius:3px;background:linear-gradient(180deg,var(--blue),var(--orange))}
+.heading h2 small{color:var(--orange-deep);letter-spacing:.18em}
+/* 介绍 */
+#about{padding-top:28px}
+.avatar-card{background:linear-gradient(180deg,#fff,var(--soft));box-shadow:var(--shadow);border-radius:24px}
+.avatar-card:hover{box-shadow:var(--shadow-h)}
+.avatar-card img{border-color:#fff;box-shadow:0 12px 30px rgba(16,55,85,.18),0 0 0 3px rgba(240,100,20,.25)}
+.avatar-card .tap{color:var(--orange-deep)}
+.kicker{color:var(--orange-deep)}
+.about-main h2{font-size:38px;font-weight:800}
+.about-main .titles{color:var(--deep)}
+.numbers{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.numbers div{padding:28px 16px}
+.numbers dd{color:var(--ink);font-size:38px}
+.numbers dd small{color:var(--orange);font-size:18px;margin-left:2px}
+.panel{box-shadow:var(--shadow);border-radius:var(--radius);padding:28px 30px}
+.panel h3::before{background:linear-gradient(180deg,var(--blue),var(--orange))}
+.panel .hl{color:var(--orange-deep)}
+.dimcard{background:#fff;box-shadow:var(--shadow);padding:26px}
+.dimcard:hover{border-color:#a9d4f0;box-shadow:var(--shadow-h)}
+.dimcard .no{color:var(--orange)}
+.dimcard.plus{background:linear-gradient(150deg,#0d6aa5,#209BDE);border-color:var(--blue);color:#fff}
+.dimcard.plus .no{color:#ffd9c2}.dimcard.plus h4{color:#fff}.dimcard.plus p{color:#dceffc}
+.method .closing{border-left:4px solid var(--orange);padding-left:16px}
+/* 作品卡 */
+.filters button{transition:.2s}
+.filters button:hover{border-color:var(--orange);color:var(--orange-deep)}
+#cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+#cards .card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 22px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:.22s;overflow:hidden}
+#cards .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-h);border-color:#a9d4f0}
+#cards .cover{border-radius:14px;overflow:hidden;background:var(--soft);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;color:var(--deep);font-weight:800;text-align:center}
+#cards .cover img{width:100%;height:100%;object-fit:cover;display:block}
+#cards .card h3{margin:18px 4px 8px;font-size:20px;line-height:1.45;color:var(--ink)}
+#cards .card:hover h3{color:var(--deep)}
+#cards .card h3 svg{color:var(--orange);flex:none}
+#cards .card p{margin:0 4px;color:var(--muted);font-size:15px;line-height:1.8}
+/* 创作笔记: 本次修复重点 */
+#notes{background:linear-gradient(180deg,var(--soft),#eef6fb)}
+.lib-banner{display:block;background:#fff;border:1px solid var(--line);border-left:5px solid var(--orange);border-radius:var(--radius);padding:24px 28px;margin:0 0 24px;text-decoration:none;color:var(--deep);box-shadow:var(--shadow);transition:.22s}
+.lib-banner:hover{transform:translateY(-2px);box-shadow:var(--shadow-h)}
+.lib-banner strong{font-size:18px;color:var(--ink)}
+.lib-banner strong em{color:var(--orange);font-style:normal}
+.lib-banner span{display:block;color:var(--muted);font-size:14.5px;margin-top:6px;line-height:1.75}
+#entries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+#entries a.story{position:relative;display:flex;flex-direction:column;align-items:stretch;min-width:0;height:100%;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px 26px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);overflow:hidden;transition:.22s}
+#entries a.story::before{content:"";position:absolute;top:0;left:0;right:0;width:auto;height:4px;background:linear-gradient(90deg,var(--blue) 0 72%,var(--orange) 72% 100%)}
+#entries a.story:hover{transform:translateY(-4px);box-shadow:var(--shadow-h);border-color:#a9d4f0}
+#entries .entry-meta{display:flex;align-items:center;gap:12px;margin:0}
+#entries .entry-meta span{background:#e3f2fb;color:var(--deep);font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px}
+#entries .entry-meta time{color:#8aa3b5;font-size:13px;font-weight:600;letter-spacing:.04em}
+#entries a.story h3{margin:18px 0 12px;font-size:22px;line-height:1.5;font-weight:800;color:var(--ink);min-height:3em;text-wrap:balance}
+#entries a.story:hover h3{color:var(--deep)}
+#entries a.story p{margin:0 0 22px;color:var(--muted);font-size:15px;line-height:1.9;flex:1}
+#entries .entry-read{display:flex;align-items:center;gap:8px;margin-top:auto;color:var(--deep);font-weight:800;font-size:14.5px}
+#entries .entry-read svg{width:16px;height:16px;color:var(--orange);transition:transform .2s}
+#entries a.story:hover .entry-read{color:var(--orange-deep)}
+#entries a.story:hover .entry-read svg{transform:translateX(4px)}
+/* 联系/页脚/弹窗 */
+#contact{padding:92px 0}
+.publication{box-shadow:var(--shadow);border-radius:24px}
+.channel{color:var(--orange-deep)!important}
+.copy-account{border-color:var(--blue);color:var(--deep)}
+.copy-account:hover{border-color:var(--orange);color:var(--orange-deep)}
+.profile-head{background:linear-gradient(135deg,#0d6aa5,#209BDE)}
+.dim span{color:var(--orange-deep)}
+@media(max-width:1020px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}#entries{grid-template-columns:1fr}.drawing::before{inset:14px -10px -14px 14px}}
+header nav a{border-bottom:0!important;box-shadow:none!important}
+/* 搜索框 */
+.note-search{margin-left:auto;display:flex;align-items:center;gap:12px}
+.note-field{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;box-shadow:var(--shadow)}
+.note-field svg{width:16px;height:16px;color:var(--deep);flex:none;fill:none;stroke:currentColor;stroke-width:2}
+.note-field input{border:0;outline:0;background:transparent;font:inherit;font-size:14px;color:var(--ink);width:190px}
+.note-field button{border:0;background:var(--soft);border-radius:50%;width:24px;height:24px;cursor:pointer;color:var(--deep)}
+#note-count{color:var(--muted);font-size:13.5px;font-weight:700;white-space:nowrap}
+/* 联系区: 覆盖旧深色底白字 */
+#contact{background:#fff!important;color:var(--ink)!important}
+#contact h2{color:var(--ink);font-weight:800}
+#contact .greet{display:block;color:var(--orange-deep);font-weight:800;letter-spacing:.16em;font-size:13px;margin:0 0 12px}
+#contact p{color:var(--muted)}
+.publication{background:linear-gradient(180deg,#fff,var(--soft))!important;color:var(--ink);grid-template-columns:1fr auto auto}
+.publication h3{color:var(--ink)}
+.publication p{color:var(--muted)!important}
+.account-qr figcaption{color:var(--muted)}
+footer{background:#fff!important;color:#7d94a7!important}
+.publication .channel{color:var(--orange-deep)!important}
+.account-qr{width:142px}
+#contact .greet::before{display:none}
+@media(max-width:1020px){.note-search{margin-left:0}.publication{grid-template-columns:1fr auto}}
+@media(max-width:680px){.note-field input{width:150px}.heading{flex-wrap:wrap}.section,#contact{padding:60px 0}.hero{padding:60px 18px 56px;gap:40px}.heading h2{font-size:28px}#cards{grid-template-columns:minmax(0,1fr)}#entries a.story{padding:26px 22px 22px}#entries a.story h3{font-size:20px;min-height:0}.numbers dd{font-size:32px}.panel{padding:24px 22px}}
+</style>
 </head>
 <body>
 <svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
@@ -267,9 +406,9 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
     <span id="note-count" role="status" aria-live="polite" aria-atomic="true"></span>
    </div>
   </div>
-  <a href="articles/" style="display:block;background:#fff;border:1px solid #dcebf5;border-radius:20px;padding:22px 26px;margin:0 0 18px;text-decoration:none;color:#1673a8">
-   <strong style="font-size:17px">《降本增效之家》文章库 · 共 407 篇 →</strong>
-   <span style="display:block;color:#5b7a8c;font-size:14px;margin-top:5px;line-height:1.6">373 篇完整存档（长图 341 篇 + 图片集 32 篇），34 篇补录中。按产品结构设计、模具开发、材料选型、工艺选择、管理、成本核算、人性之书分类，支持标题搜索，站内直接阅读。</span>
+  <a class="lib-banner" href="articles/">
+   <strong>《降本增效之家》文章库 · 共 <em>407</em> 篇 →</strong>
+   <span>373 篇完整存档（长图 341 篇 + 图片集 32 篇），34 篇补录中。按产品结构设计、模具开发、材料选型、工艺选择、管理、成本核算、人性之书分类，支持标题搜索，站内直接阅读。</span>
   </a>
   <p id="note-empty" hidden>没有找到相关笔记，试试其他关键词或清空搜索。</p>
   <div id="entries">
