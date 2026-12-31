@@ -332,6 +332,68 @@ a.story:hover,.dimcard:hover{box-shadow:var(--shadow-md);border-color:#c4dff2}
 /* 动效克制:尊重减少动态偏好 */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
+<style id="design-md-v4">
+/* 按 DESIGN.md 落地: HIG留白层级+Material3断点为主, Fluent 4px+Carbon密度为辅, 蓝橙工程风token */
+:root{--background:#fff;--foreground:#12283c;--primary:#209bde;--primary-hover:#0f6fa8;--accent:#f06414;--accent-text:#c24e02;--muted:#4d6478;--surface:#f2f8fc;--border:#dcebf5;--ring:rgba(32,155,222,.5);--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;--s12:48px;--s16:64px;--s24:96px;--r-sm:10px;--r-md:16px;--r-lg:20px;--shadow-1:0 1px 2px rgba(18,60,90,.05),0 1px 3px rgba(18,60,90,.06);--shadow-2:0 8px 24px rgba(18,60,90,.10),0 2px 6px rgba(18,60,90,.06);--shadow-3:0 24px 56px rgba(18,60,90,.16),0 8px 20px rgba(18,60,90,.08)}
+html,body{overflow-x:clip}
+body{color:var(--foreground)}
+.wrap{max-width:1180px;padding-left:var(--s6);padding-right:var(--s6)}
+/* 触控目标>=44px(HIG) */
+header nav a{display:inline-flex;align-items:center;min-height:44px}
+.quicklinks a{display:inline-flex;align-items:center;min-height:44px}
+.filters button{min-height:44px;padding:0 var(--s5)}
+.copy-account{min-height:44px;padding:0 var(--s5)}
+.note-field{min-height:44px}
+.github{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px}
+/* 层级与留白 */
+.hero{padding:var(--s24) var(--s6) var(--s16);gap:var(--s16)}
+.hero-lead{max-width:36em}
+.section,#contact{padding-top:var(--s24);padding-bottom:var(--s24)}
+#about{padding-top:var(--s8)}
+.heading{margin-bottom:var(--s10)}
+.heading h2{font-size:32px;line-height:1.3}
+.heading h2 small{color:var(--accent-text)}
+.kicker,#contact .greet,.channel{color:var(--accent-text)!important}
+.dimcard .no{color:var(--accent-text)}
+.numbers dd{white-space:nowrap}.numbers dd small{color:var(--accent-text)}@media(max-width:1100px){.numbers dd{font-size:32px}}
+.lib-banner strong em{color:var(--accent-text)}
+/* 卡片统一token */
+#cards .card,#entries a.story,.dimcard,.panel{border-radius:var(--r-lg);box-shadow:var(--shadow-1)}
+#cards .card:hover,#entries a.story:hover,.dimcard:hover{box-shadow:var(--shadow-2);transform:translateY(-4px)}
+#cards,#entries,.dims,.duo{gap:var(--s6)}
+/* 汉堡菜单(<1024):此前导航直接消失无入口,按规范补面板式下拉 */
+#hamburger{display:none;width:44px;height:44px;border:1px solid var(--border);background:#fff;border-radius:var(--r-sm);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0}
+#hamburger span{display:block;width:20px;height:2px;background:var(--foreground);border-radius:2px}
+@media(max-width:1023px){
+ #hamburger{display:inline-flex}
+ header nav{display:none;position:absolute;top:100%;left:var(--s4);right:var(--s4);margin:0;background:#fff;border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--shadow-3);padding:var(--s3);flex-direction:column;gap:2px}
+ header nav.open{display:flex}
+ header nav a{padding:0 var(--s4);border-radius:var(--r-sm)}
+ header nav a:hover{background:var(--surface)}
+ header nav a::after{display:none}
+ header .bar{position:relative}
+ .wrap{padding-left:var(--s5);padding-right:var(--s5)}
+ .hero{padding:var(--s16) var(--s5) var(--s12);gap:var(--s10)}
+}
+/* Material3 medium 600-839 */
+@media(min-width:600px) and (max-width:839px){
+ .section,#contact{padding-top:72px;padding-bottom:72px}
+ .dims{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero{grid-template-columns:1fr}
+ .drawing::before{inset:14px 14px -14px -14px}
+}
+/* Material3 compact <600 */
+@media(max-width:599px){
+ .wrap{padding-left:var(--s4);padding-right:var(--s4)}
+ .hero{padding:var(--s12) var(--s4) var(--s10);gap:var(--s8)}
+ .section,#contact{padding-top:56px;padding-bottom:56px}
+ .heading h2{font-size:28px}
+ .drawing::before{inset:10px 10px -10px -10px}
+ #cards,#entries,.dims,.duo{gap:var(--s4)}
+ header .tools .button{padding:0 var(--s4)}
+ .brand{font-size:18px;white-space:nowrap;flex:none}header .bar{gap:12px}header .tools{gap:8px;margin-left:auto}.github{display:none}
+}
+</style>
 </head>
 <body>
 <svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
