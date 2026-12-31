@@ -438,7 +438,7 @@ header nav a{display:inline-flex;align-items:center;min-height:44px}
 @media(prefers-reduced-motion:reduce){#cards>*,.dimcard{transition:none}#cards>*:hover,.dimcard:hover{transform:none}}
 @media(max-width:640px){#home{background-size:24px 24px}#entries .story::before{top:14px;right:16px}}
 </style>
-</head>
+<style id="honor-years">.honor-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}.honor-list li{display:flex;gap:12px;align-items:baseline;line-height:1.55}.honor-list .yr{flex:0 0 76px;color:#1673a8;font-variant-numeric:tabular-nums;white-space:nowrap}.honor-list .yr.pending{color:#e86a10;background:#fff3e8;border:1px solid #f2b27d;border-radius:999px;padding:1px 8px;font-size:13px;text-align:center}</style><style id="method-big">.method h3{font-size:30px!important}.method .sub{font-size:18px!important}.dimcard{padding:30px!important}.dimcard::before{height:4px!important;background:linear-gradient(90deg,#209BDE 0 72%,#F06414 72% 100%)!important}.dimcard .no{font-size:17px!important}.dimcard h4{font-size:24px!important;margin:12px 0 8px!important}.dimcard p{font-size:17.5px!important;line-height:1.8!important}.method .closing{font-size:20px!important}@media(max-width:640px){.method h3{font-size:26px!important}.dimcard h4{font-size:22px!important}.dimcard p{font-size:16.5px!important}}</style><style id="contact-qr-big">.publication{display:grid!important;grid-template-columns:1fr 1fr!important;gap:28px!important;align-items:start}.account-text{grid-column:1/-1}.account-qr{width:auto!important;margin:0!important;text-align:center}.account-qr img{width:100%!important;max-width:340px!important;height:auto!important;aspect-ratio:1!important;object-fit:contain!important;padding:10px!important;box-sizing:border-box}.account-qr figcaption{font-size:16px!important;font-weight:700;color:var(--ink)!important;margin-top:12px!important;white-space:nowrap}@media(max-width:680px){.publication{gap:16px!important}.account-qr figcaption{font-size:14px!important;white-space:normal}}</style></head>
 <body>
 <svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
@@ -510,7 +510,14 @@ header nav a{display:inline-flex;align-items:center;min-height:44px}
     </dl>
     <div class="duo">
      <div class="panel"><h3>荣誉</h3>
-      <p><span class="hl">2026年研发降本一等奖·技术突破奖</span><br>技术创新奖 / 优秀经理奖 / 优秀技术团队奖 / 2025知名医械公司研发二等奖</p>
+      <ul class="honor-list">
+       <li><b class="yr">2026年</b><span><span class="hl">研发降本一等奖·技术突破奖</span></span></li>
+       <li><b class="yr">2025年</b><span>知名医械公司研发二等奖</span></li>
+       <li><b class="yr pending">年份待核</b><span>技术创新奖</span></li>
+       <li><b class="yr pending">年份待核</b><span>优秀经理奖</span></li>
+       <li><b class="yr pending">年份待核</b><span>优秀技术团队奖</span></li>
+       <li><b class="yr pending">年份待核</b><span>深圳市医疗器械协会专家讲师聘书</span></li>
+      </ul>
       <p class="note">获奖事迹：聚焦医疗器械研发降本，推动产品结构优化与模具方案突破，实现制造方案创新，提升良率与制造效率。</p>
      </div>
      <div class="panel"><h3>跨岗位经历</h3>
@@ -666,5 +673,5 @@ d.querySelector('.profile-close').addEventListener('click',function(){d.close();
 d.addEventListener('click',function(e){var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();});
 })();
 </script>
-</body>
+<script src="assets/lightbox.js" defer></script></body>
 </html>
